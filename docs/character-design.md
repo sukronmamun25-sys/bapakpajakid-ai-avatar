@@ -73,3 +73,45 @@ Aturan:
 6. Jangan pakai kompresi Draco/Meshopt dulu (decoder-nya belum dipasang, lihat arsitektur).
 
 Pemasangan: taruh di `public/models/bapak-pajak.glb`.
+
+## Paket aset karakter (lintas output)
+
+Keputusan Sukron (20 Des 2026): karakter ini dipakai untuk web, carousel, dan semua output
+Bapak Pajak yang butuh karakter. Satu GLB final menjadi sumber tunggal.
+
+### Isi paket (rencana)
+
+| Jenis | Isi | Ukuran | Untuk |
+| --- | --- | --- | --- |
+| Pose | berdiri netral, menyapa, menjelaskan (tangan terbuka), menunjuk, berpikir | PNG transparan, sisi panjang 2048 px | Carousel, deck, situs |
+| Ekspresi | netral, senang, berpikir, menjelaskan, prihatin, percaya diri | Hanya bila model punya kontrol wajah | Carousel, story |
+| Sudut | depan, ¾ kiri, ¾ kanan | PNG transparan | Variasi tata letak |
+| Potongan | seluruh badan, setengah badan, kepala-bahu (avatar bulat) | PNG/WebP | Carousel, profil, kartu |
+| Gerak | menyapa, mengangguk, gerak diam | MP4/WebM pendek, latar transparan bila memungkinkan | Reels, sinematik |
+
+Penamaan file: `bapak-pajak_<pose>_<ekspresi>_<sudut>_<potongan>.png`,
+contoh `bapak-pajak_menjelaskan_senang_depan_setengah.png`.
+Folder: `character-kit/` di repo ini, dengan `MANIFEST.md` berisi versi GLB sumber dan tanggal render.
+
+### Cara membuat (rencana teknis)
+
+1. Aplikasi ini diberi mode render (mis. `?render=1&pose=menjelaskan&emosi=senang&sudut=depan`):
+   latar transparan, tanpa UI, kamera tetap.
+2. Skrip browser otomatis (Playwright) membuka tiap kombinasi dan menyimpan PNG.
+   Butuh browser dengan GPU/WebGL2: dijalankan di komputer Sukron atau GitHub Actions,
+   bukan di lingkungan tanpa browser.
+3. Hasil dicek mata dulu, baru dipakai skill.
+
+### Sambungan ke aset yang sudah ada
+
+| Aset | Sambungan |
+| --- | --- |
+| Skill `bapak-pajak-carousel` | Tambah rujukan `character-kit/` sebagai sumber karakter Bapak Pajak di slide |
+| Skill `bapak-pajak-deck` | Slide pembuka/penutup memakai pose menyapa |
+| Skill `bapak-pajak-sinematik`, `bapak-pajak-reels-bab` | Klip gerak sebagai lapisan karakter |
+| Skill `bapak-pajak-ai-creator`, `bapak-pajak-repurposing` | Brief menyebut pose + ekspresi dari daftar paket, bukan deskripsi bebas |
+| Panduan Suara Brand v1.0 | Ekspresi mengikuti nada kalimat: prihatin untuk denda/tenggat, senang untuk "beres" |
+| Pak Jaka & Bu Lanan (2D) | Tetap 2D; Bapak Pajak hadir sebagai mentor 3D, gaya tidak dicampur dalam satu ilustrasi |
+
+Perubahan skill masuk lewat PR ke repo skill library, setelah set PNG pertama disetujui Sukron.
+Jangan memakai gambar rujukan atau tangkapan layar Meshy sebagai pengganti render resmi.

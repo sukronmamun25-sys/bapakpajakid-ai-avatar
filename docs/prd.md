@@ -1,12 +1,16 @@
 # PRD · BapakPajakID AI Avatar
 
-Versi 0.1 · 20 Des 2026 · Sprint 1
+Versi 0.2 · 20 Des 2026 · Sprint 1 (+ cakupan karakter lintas output)
 
 ## 1. Ringkasan
 
 Bapak Pajak adalah karakter BapakPajakID, *Your Friendly Tax Companion*.
 Proyek ini membuat avatar 3D interaktif yang kelak bisa menjawab pertanyaan
 payroll dan pajak lewat teks dan suara. Sprint 1 hanya membangun fondasi web.
+
+Cakupan (keputusan Sukron, 20 Des 2026): avatar ini dipakai untuk web, carousel,
+dan **seluruh output Bapak Pajak yang membutuhkan karakter**. Jadi model 3D Bapak Pajak
+adalah satu sumber karakter untuk semua kanal, bukan aset khusus web.
 
 ## 2. Masalah
 
@@ -29,6 +33,26 @@ terasa seperti ngobrol dengan teman yang paham, bukan membaca peraturan.
 - Kepribadian: Friendly Expert · Visual: Hybrid Professional
 - Warna: Jade #0F9D6B, Dark Jade #0A7A52, Soft Green #F1F4ED, Warm Cream #FDF6EC, Ink #15241B
 - Suara: kamu/saya, hangat, analogi dulu baru istilah (Panduan Suara Brand v1.0)
+
+## 4a. Satu karakter, banyak output
+
+| Output | Bentuk aset karakter | Dipakai oleh (aset yang sudah ada) |
+| --- | --- | --- |
+| Web avatar | Model GLB hidup (proyek ini) | Situs ini; nanti bisa ditanam di bapakpajak.id |
+| Carousel Instagram | PNG transparan pose × ekspresi | Skill `bapak-pajak-carousel` |
+| Deck / presentasi | PNG transparan, pose menjelaskan | Skill `bapak-pajak-deck` |
+| Reels / video | Klip MP4/WebM pendek atau urutan PNG | Skill `bapak-pajak-sinematik`, `bapak-pajak-reels-bab` |
+| Repurposing konten | Set PNG yang sama | Skill `bapak-pajak-repurposing`, `bapak-pajak-ai-creator` |
+| Situs & Akademi | PNG / WebP ringan, maskot mentor | bapakpajak.id, Bapak Pajak Akademi |
+
+Aturan:
+- Semua turunan diambil dari **satu file GLB yang sama**, supaya wajah, warna dan pakaian konsisten.
+- Ekspresi di PNG hanya yang benar-benar didukung model (lihat docs/character-design.md).
+  Bila model tidak punya kontrol wajah, set PNG berisi pose saja.
+- Pak Jaka dan Bu Lanan tetap ilustrasi 2D di game dan konten Akademi; Bapak Pajak 3D tampil
+  sebagai mentor mereka. Pemakaian bersama dalam satu slide perlu dicek gaya visualnya dulu.
+- Penyambungan ke skill dilakukan lewat PR ke repo skill library setelah set PNG pertama disetujui,
+  bukan diedit langsung.
 
 ## 5. Ruang lingkup Sprint 1
 
@@ -77,7 +101,9 @@ terasa seperti ngobrol dengan teman yang paham, bukan membaca peraturan.
 2. **Animasi:** gerak diam dan ekspresi wajah pada model asli (butuh rig atau blendshape).
 3. **Chat AI:** lewat fungsi server (Netlify Functions) supaya API key tidak di frontend;
    jawaban wajib mengikuti Panduan Suara Brand dan disclaimer edukasi.
-4. **Suara:** setelah chat stabil.
+4. **Paket aset karakter:** render PNG transparan pose × ekspresi dari GLB yang sama
+   (mode render di aplikasi + skrip browser otomatis), lalu daftarkan di skill carousel, deck dan sinematik.
+5. **Suara:** setelah chat stabil.
 
 ## 10. Pertanyaan terbuka
 
