@@ -1,0 +1,33 @@
+/*
+ * Token desain BapakPajakID. Warna sama dengan src/config/brand.ts.
+ * Ubah di dua tempat itu bersamaan.
+ */
+:root {
+  /* Warna brand */
+  --jade: #0f9d6b;
+  --dark-jade: #0a7a52;
+  --soft-green: #f1f4ed;
+  --warm-cream: #fdf6ec;
+  --ink: #15241b;
+
+  /* Turunan */
+  --ink-muted: #4a5a50;
+  --line: #d9e2d5;
+  --surface: #ffffff;
+  --warning-bg: #fff4dc;
+  --warning-ink: #7a4a00;
+  --danger-ink: #9b2c1f;
+
+  /* Font */
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Ukuran */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 10px 30px rgba(21, 36, 27, 0.08);
+  --container: 1160px;
+  --header-h: 64px;
+}
