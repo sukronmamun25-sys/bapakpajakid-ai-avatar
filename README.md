@@ -7,8 +7,11 @@ Fondasi web untuk maskot 3D **Bapak Pajak**, *Your Friendly Tax Companion*.
   (morph target) yang hanya memakai kemampuan yang ada di model, alat inspeksi GLB,
   cahaya studio lokal, optimasi HP, tes otomatis.
 
-> Status jujur: belum ada AI, belum ada suara, dan **model GLB asli belum diterima**.
-> Yang tampil masih avatar sementara dari bentuk dasar Three.js, berlabel "Placeholder".
+- **Avatar versi gambar** (aktif): gambar ekspresi dan gerakan dari character sheet,
+  digerakkan mesin karakter yang sama. Pilihan mode di `src/config/avatar.ts`.
+
+> Status jujur: belum ada AI, belum ada suara, model GLB asli belum diterima, dan gambar
+> karakter masih **draf resolusi rendah** yang dipotong dari character sheet (berlabel "Gambar · draf").
 
 ## Yang dibutuhkan
 
@@ -63,6 +66,14 @@ docs/               PRD, desain karakter, spesifikasi emosi, arsitektur
 netlify.toml        Pengaturan deploy (belum pernah dipakai)
 ```
 
+## Mengganti gambar draf dengan gambar final
+
+1. Siapkan file sesuai tabel di `docs/character-design.md` (≥ 1024 px, bingkai sama).
+2. Taruh di `public/character/` dengan nama yang sama.
+3. Di `src/character/spriteSet.ts`: `draft: false`, `basePath: '/character/'`,
+   dan tambahkan entri baru (mis. `greeting`, `neutral`) bila filenya ada.
+4. `npm test` memastikan semua file yang disebut benar-benar ada.
+
 ## Memasang model 3D asli
 
 1. Pastikan lisensi model jelas (lihat `docs/character-design.md`).
@@ -78,11 +89,11 @@ Bila file rusak, halaman tetap jalan: placeholder tampil lagi dan muncul pesan k
 ## Cara uji manual
 
 1. `npm run dev`, buka http://localhost:5173.
-2. **Avatar:** placeholder Bapak Pajak tampil (blazer hijau, dasi merah, kacamata), label "Placeholder".
-   Geser untuk memutar. Zoom dan geser kamera sengaja dimatikan.
-3. **Gerakan & ekspresi (placeholder):** klik Menyapa (melambai lalu kembali Diam ±2 detik),
-   Mendengarkan (kepala miring dan mengangguk), Berpikir (tangan ke dagu), Menjelaskan (lengan ke depan).
-   Klik Senang, Prihatin, Percaya diri: mulut dan alis berubah. Gerakan dan ekspresi bisa digabung.
+2. **Avatar:** gambar Bapak Pajak tampil dengan label "Gambar · draf" dan bergerak naik-turun pelan.
+   (Untuk melihat placeholder 3D, ubah `AVATAR_RENDERER` ke `'3d'` di `src/config/avatar.ts`.)
+3. **Gerakan & ekspresi (versi gambar):** klik Senang, Prihatin, Percaya diri, Kaget, Bingung,
+   Merayakan, lalu Berpikir dan Menjelaskan: gambar berganti dengan pudar halus.
+   Menyapa dan Mendengarkan abu-abu (belum ada gambarnya).
 4. **Chat & suara:** kotak teks, tombol Kirim dan tombol Suara abu-abu dan tidak bisa diklik.
    Browser tidak meminta izin mikrofon.
 5. **Navigasi:** Avatar, Tentang, Roadmap melompat ke seksinya. bapakpajak.id membuka tab baru.

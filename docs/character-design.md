@@ -74,6 +74,35 @@ Aturan:
 
 Pemasangan: taruh di `public/models/bapak-pajak.glb`.
 
+## Set gambar karakter (avatar versi gambar)
+
+Rujukan utama sejak 20 Des 2026: character sheet "The Hybrid Professional"
+(`reference/character-sheet-2026-12-20.png`) dengan 8 ekspresi, 4 pose, palet, dan contoh pemakaian.
+
+Gambar draf di `public/character/draft/` dipotong dari sheet itu (±160 px, latar hijau muda).
+Untuk versi final dibutuhkan file terpisah:
+
+| File | Isi | Status |
+| --- | --- | --- |
+| `bapak-pajak_neutral.webp` | Wajah tenang, mulut tertutup, tangan turun | Belum ada di sheet |
+| `bapak-pajak_happy.webp` | Senyum lebar, jempol | Draf |
+| `bapak-pajak_confident.webp` | Senyum tenang, jempol | Draf |
+| `bapak-pajak_concerned.webp` | Tangan di dagu, alis turun | Draf |
+| `bapak-pajak_surprised.webp` | Mata lebar, tanda seru | Draf |
+| `bapak-pajak_confused.webp` | Garuk kepala, tanda tanya | Draf |
+| `bapak-pajak_celebrating.webp` | Dua kepal tangan | Draf |
+| `bapak-pajak_thinking.webp` | Tangan di dagu, lihat ke atas | Draf |
+| `bapak-pajak_explaining.webp` | Tangan terbuka menjelaskan | Draf |
+| `bapak-pajak_greeting.webp` | Melambai | Belum ada |
+| `bapak-pajak_listening.webp` | Kepala sedikit miring, menyimak | Belum ada |
+
+Spesifikasi: setengah badan (bust) dengan bingkai yang sama di semua file, minimal 1024 × 1024 px,
+latar transparan (PNG) atau polos, WebP/PNG. Semua dari karakter dan gaya yang sama
+(gaya bust di Emotion Library, bukan gaya figur utama yang lebih realistis).
+
+Catatan brand di sheet: tertulis "Paham Pajak, Lebih Tenang" dan memakai "Anda";
+Charter v1.1 memakai signature "Paham Aturannya, Tepat Praktiknya." dan sapaan "kamu". Perlu diselaraskan.
+
 ## Kemampuan yang dibutuhkan dari GLB (Sprint 2)
 
 Mesin karakter hanya menyalakan yang benar-benar ada di file:

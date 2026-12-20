@@ -63,6 +63,10 @@ Alur:
 6. Pengendali dibuat di `useEffect` dan selalu `dispose()` saat dilepas, termasuk saat
    React StrictMode memasang dua kali.
 
+Avatar versi gambar (`SpriteAvatar`, DOM biasa tanpa Three.js) membaca store yang sama.
+Di mode ini chunk 3D tidak dimuat sama sekali, jadi halaman jauh lebih ringan di HP dan tetap
+jalan di browser tanpa WebGL. Gambar dimuat sekali di awal (tidak berkedip saat berganti).
+
 Kenapa kelas biasa, bukan hook: bisa diuji di Node tanpa browser (lihat `tests/`).
 
 ## State
@@ -147,7 +151,7 @@ Tidak perlu variabel lingkungan untuk Sprint 1.
 
 ## Pengujian
 
-Otomatis (`npm test`, 15 tes, memakai GLB uji dari `scripts/make-test-glb.mjs`, bukan model asli):
+Otomatis (`npm test`, 19 tes, termasuk 4 tes versi gambar; memakai GLB uji dari `scripts/make-test-glb.mjs`, bukan model asli):
 
 - Inspeksi: skeleton, klip, morph, arah, lisensi terbaca; file bukan GLB ditolak.
 - Deteksi kemampuan: hanya yang ada di file; model tanpa klip/morph = tanpa gerakan/ekspresi.

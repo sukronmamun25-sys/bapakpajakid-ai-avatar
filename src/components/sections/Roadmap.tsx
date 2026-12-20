@@ -18,16 +18,16 @@ const MILESTONES: Milestone[] = [
   {
     label: 'Sprint 2',
     title: 'Mesin karakter',
-    body: 'Pengendali gerakan dan ekspresi yang hanya memakai kemampuan yang ada di model, plus alat inspeksi GLB.',
+    body: 'Pengendali gerakan dan ekspresi, avatar versi gambar dari character sheet, dan alat inspeksi GLB.',
     status: 'done',
     statusLabel: 'Sudah ada',
   },
   {
     label: 'Berikutnya',
-    title: 'Model 3D asli',
-    body: 'Memasang GLB Bapak Pajak yang lisensinya jelas, lalu mengecek gerakan dan ekspresi yang benar-benar ada.',
+    title: 'Gambar tajam dan model 3D',
+    body: 'Mengganti gambar draf dengan versi resolusi tinggi, lalu memasang GLB Bapak Pajak yang lisensinya jelas.',
     status: 'waiting',
-    statusLabel: 'Menunggu file GLB',
+    statusLabel: 'Menunggu file',
   },
   {
     label: 'Nanti',

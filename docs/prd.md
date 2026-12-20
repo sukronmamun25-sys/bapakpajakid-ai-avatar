@@ -107,6 +107,9 @@ Aturan:
 | 13 | Loading dan error | Ada (Sprint 1) + tes GLB rusak/terpotong |
 | 14 | Optimasi HP | Ada: DPR adaptif, render berhenti saat tak terlihat, environment sekali render |
 
+Keputusan 20 Des 2026 (Sukron): **versi gambar dulu**, 3D menyusul. Avatar versi gambar memakai
+mesin karakter yang sama; gambar draf dipotong dari character sheet sampai file resolusi tinggi tersedia.
+
 Belum bisa dikerjakan: inspeksi model asli (file GLB belum diterima), dokumen lisensi,
 uji di desktop/HP sungguhan, uji frame rate model asli.
 

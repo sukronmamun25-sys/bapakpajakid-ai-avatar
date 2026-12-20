@@ -31,6 +31,9 @@ export const PLACEHOLDER_FACES: Record<AvatarExpression, PlaceholderFace> = {
   happy: { mouthCurve: 1, browTilt: 0, browLift: 0.012 },
   concerned: { mouthCurve: -0.6, browTilt: 0.22, browLift: 0.004 },
   confident: { mouthCurve: 0.5, browTilt: -0.08, browLift: 0.006 },
+  surprised: { mouthCurve: -0.3, browTilt: 0.05, browLift: 0.02 },
+  confused: { mouthCurve: -0.2, browTilt: -0.2, browLift: 0.01 },
+  celebrating: { mouthCurve: 1, browTilt: 0, browLift: 0.018 },
 }
 
 const REST = { rightArmX: 0, rightArmZ: -0.32, leftArmX: 0, leftArmZ: 0.32 }

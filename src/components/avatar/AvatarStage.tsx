@@ -3,7 +3,9 @@ import type { AvatarSourceState } from '../../hooks/useAvatarSource'
 import { useIsVisible } from '../../hooks/useIsVisible'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { useWebGLSupport } from '../../hooks/useWebGLSupport'
+import { SPRITE_SET } from '../../character/spriteSet'
 import { ErrorBoundary } from './ErrorBoundary'
+import { SpriteAvatar } from './SpriteAvatar'
 import { StageLoading } from './StageLoading'
 
 const AvatarCanvas = lazy(() => import('./AvatarCanvas'))
@@ -33,22 +35,29 @@ export function AvatarStage({ avatar }: Props) {
     setAttempt((n) => n + 1)
   }
 
-  const sourceLabel =
-    avatar.source === 'model' ? 'Model 3D' : avatar.source === 'placeholder' ? 'Placeholder' : 'Memeriksa model'
+  const isSprite = avatar.source === 'sprite'
+  const sourceLabel = {
+    sprite: SPRITE_SET.draft ? 'Gambar · draf' : 'Gambar',
+    model: 'Model 3D',
+    placeholder: 'Placeholder',
+    checking: 'Memeriksa model',
+  }[avatar.source]
 
   return (
     <section className="stage" id="avatar" aria-labelledby="stage-title">
       <h2 id="stage-title" className="visually-hidden">
-        Avatar 3D Bapak Pajak
+        Avatar Bapak Pajak
       </h2>
 
       <div className="stage-chips">
         <span className={`chip chip-${avatar.source}`}>{sourceLabel}</span>
-        {webgl && !crashMessage && <span className="chip chip-quiet">Geser untuk memutar</span>}
+        {!isSprite && webgl && !crashMessage && <span className="chip chip-quiet">Geser untuk memutar</span>}
       </div>
 
       <div className="stage-frame" ref={frameRef}>
-        {!webgl ? (
+        {isSprite ? (
+          <SpriteAvatar set={SPRITE_SET} onError={avatar.reportSpriteError} />
+        ) : !webgl ? (
           <StageMessage
             title="3D belum bisa tampil di sini"
             body="Browser atau perangkat ini tidak mendukung WebGL. Coba buka dengan Chrome, Safari atau Firefox versi terbaru."
@@ -70,7 +79,7 @@ export function AvatarStage({ avatar }: Props) {
           >
             <Suspense fallback={<StageLoading label="Menyiapkan area 3D…" />}>
               <AvatarCanvas
-                source={avatar.source}
+                source={avatar.source === 'model' ? 'model' : 'placeholder'}
                 reducedMotion={reducedMotion}
                 active={visible}
                 onModelError={avatar.reportModelError}
@@ -87,7 +96,17 @@ export function AvatarStage({ avatar }: Props) {
           <code>public/models/bapak-pajak.glb</code>.
         </p>
       )}
-      {avatar.source === 'placeholder' && !avatar.modelError && (
+      {isSprite && SPRITE_SET.draft && (
+        <p className="stage-note">
+          Gambar sementara dipotong dari character sheet, resolusinya masih rendah. Versi tajam menyusul.
+        </p>
+      )}
+      {avatar.spriteError && (
+        <p className="stage-note stage-note-warning" role="status">
+          Gambar karakter tidak bisa dimuat, jadi yang tampil avatar placeholder 3D.
+        </p>
+      )}
+      {avatar.source === 'placeholder' && !avatar.modelError && !avatar.spriteError && (
         <p className="stage-note">Ini avatar sementara dari bentuk dasar. Model 3D asli Bapak Pajak belum dipasang.</p>
       )}
     </section>

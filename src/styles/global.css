@@ -643,3 +643,87 @@ button {
   display: grid;
   gap: 6px;
 }
+
+/* ---------- Avatar versi gambar ---------- */
+.sprite-avatar {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.sprite-breath {
+  position: relative;
+  width: min(86%, 420px);
+  aspect-ratio: 1 / 1.03;
+  animation: sprite-breath 4s ease-in-out infinite;
+}
+
+.sprite-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  user-select: none;
+}
+
+/* Gambar draf beresolusi rendah: haluskan sedikit supaya tidak tampak pecah. */
+.sprite-draft .sprite-layer {
+  image-rendering: auto;
+  filter: saturate(1.02);
+}
+
+.sprite-in {
+  animation: sprite-fade-in 260ms ease-out both;
+}
+
+.sprite-out {
+  animation: sprite-fade-out 260ms ease-in both;
+}
+
+@keyframes sprite-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sprite-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sprite-breath {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite-breath,
+  .sprite-in,
+  .sprite-out {
+    animation: none;
+  }
+}
+
+.chip-sprite {
+  background: var(--soft-green);
+  color: var(--dark-jade);
+}

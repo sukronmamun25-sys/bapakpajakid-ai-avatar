@@ -107,6 +107,15 @@ function CapabilityNote({ capabilities }: { capabilities: ModelCapabilities }) {
     )
   }
   const count = countSupported(capabilities)
+  if (capabilities.kind === 'sprite') {
+    return (
+      <p className="panel-help">
+        Versi gambar: {count.expressions} dari {count.totalExpressions} ekspresi dan {count.actions} dari{' '}
+        {count.totalActions} gerakan punya gambarnya. Menyapa dan mendengarkan belum ada di character sheet, jadi
+        tombolnya abu-abu.
+      </p>
+    )
+  }
   return (
     <p className="panel-help">
       Model 3D: {count.actions} dari {count.totalActions} gerakan dan {count.expressions} dari {count.totalExpressions}{' '}

@@ -5,6 +5,13 @@
  */
 export const AVATAR_MODEL_URL = '/models/bapak-pajak.glb'
 
+/**
+ * Cara avatar ditampilkan.
+ * - 'sprite': gambar 2D dari set karakter (keputusan Sukron 20 Des 2026: versi gambar dulu).
+ * - '3d': model GLB bila ada, selain itu placeholder 3D.
+ */
+export const AVATAR_RENDERER: 'sprite' | '3d' = 'sprite'
+
 /** Batas pixel ratio supaya ringan di HP. */
 export const CANVAS_DPR: [number, number] = [1, 1.75]
 
