@@ -11,6 +11,7 @@
 | React Three Fiber | 9.8 | Three.js sebagai komponen React |
 | Drei | 10.7 | Bantuan R3F: OrbitControls, RoundedBox, useGLTF, useProgress |
 | oxlint | 1.x | Cek kode (bawaan template Vite) |
+| Vitest | 5.x | Tes otomatis mesin karakter (Sprint 2) |
 
 Semua paket gratis dan open source. Tidak ada API berbayar.
 
@@ -19,33 +20,60 @@ Semua paket gratis dan open source. Tidak ada API berbayar.
 ```
 index.html
 └─ main.tsx (font, token, CSS global)
-   └─ App.tsx  ← memegang state emosi + sumber avatar
+   └─ App.tsx  ← memegang sumber avatar (GLB atau placeholder)
       ├─ Header
-      ├─ hero (CSS grid: sapaan · avatar · emosi · chat)
+      ├─ hero (CSS grid: sapaan · avatar · kontrol · chat)
       │  ├─ WelcomeMessage
-      │  ├─ AvatarStage ──lazy──► AvatarCanvas (chunk terpisah, ±270 kB gzip)
+      │  ├─ AvatarStage ──lazy──► AvatarCanvas (chunk terpisah, ±290 kB gzip)
+      │  │                         ├─ StudioLighting (Environment dari Lightformer, tanpa HDR luar)
       │  │                         ├─ PlaceholderAvatar  (bila GLB tidak ada / rusak)
       │  │                         └─ GlbAvatar          (bila GLB ada)
-      │  ├─ EmotionIndicator
+      │  │                              ├─ AnimationController (THREE.AnimationMixer)
+      │  │                              └─ ExpressionController (morphTargetInfluences)
+      │  ├─ AvatarControls (gerakan + ekspresi, membaca kemampuan model)
       │  └─ ChatPlaceholder + VoiceButton (nonaktif)
       ├─ About, Roadmap
       └─ Footer
 ```
 
 Three.js, R3F dan Drei hanya ada di chunk `AvatarCanvas`, yang dimuat setelah halaman tampil
-(`React.lazy`). Halaman awal ±74 kB gzip (sebagian besar React).
+(`React.lazy`). Halaman awal ±75 kB gzip (sebagian besar React).
+
+## Mesin karakter (Sprint 2)
+
+```
+src/character/
+  types.ts                AvatarAction, AvatarExpression, ModelCapabilities
+  catalog.ts              urutan, label, gerakan sekali jalan
+  mapping.ts              nama klip yang dicari + resep morph per ekspresi
+  capabilities.ts         detectCapabilities(scene, clips): apa yang benar-benar ada di GLB
+  characterStore.ts       state kecil tanpa library, dipakai UI dan nanti AI
+  AnimationController.ts  AnimationMixer, crossfade, cadangan idle / pose bawaan
+  ExpressionController.ts morphTargetInfluences + kedip, hanya morph yang ada
+```
+
+Alur:
+
+1. `GlbAvatar` memuat GLB lewat `useGLTF` (di-cache, jadi file hanya diunduh sekali).
+2. `detectCapabilities` membaca klip dan morph target, lalu `characterStore.setCapabilities`.
+3. `AvatarControls` membaca kemampuan; tombol tanpa data dinonaktifkan.
+4. Tombol (dan nanti modul AI) memanggil `characterStore.setAction()` / `setExpression()`.
+5. Kedua pengendali berlangganan ke store dan bekerja di `useFrame`. **Tidak ada render ulang
+   React** saat karakter bergerak; hanya panel kontrol yang render ulang saat pilihan berubah.
+6. Pengendali dibuat di `useEffect` dan selalu `dispose()` saat dilepas, termasuk saat
+   React StrictMode memasang dua kali.
+
+Kenapa kelas biasa, bukan hook: bisa diuji di Node tanpa browser (lihat `tests/`).
 
 ## State
 
 | State | Pemilik | Isi |
 | --- | --- | --- |
-| `emotion` | `App` | `EmotionId` yang aktif |
+| `action`, `expression` | `characterStore` | Gerakan dan ekspresi yang diminta |
+| `capabilities` | `characterStore` | Kemampuan model yang sedang tampil |
 | `avatar.source` | `useAvatarSource` | `checking` → `placeholder` atau `model` |
 | `avatar.modelError` | `useAvatarSource` | Pesan bila GLB ada tapi gagal dimuat |
 | `crashMessage` | `AvatarStage` | Kanvas gagal dibuat atau konteks WebGL hilang |
-
-Tidak ada state global/library state. Bila nanti perlu (chat), pertimbangkan Zustand
-(sudah terpasang sebagai dependensi Drei).
 
 ## Keadaan area avatar
 
@@ -65,11 +93,13 @@ yang tidak ada dengan `index.html` (status 200). Jadi `text/html` dianggap "tida
 
 ## Kinerja di HP
 
-- `dpr` dibatasi 1–1,75; `powerPreference: 'low-power'`.
+- `dpr` maksimal 1,5 di HP (1,75 di desktop); `PerformanceMonitor` menurunkan ke 1x bila frame rate turun.
+- Antialias dimatikan di HP; `powerPreference: 'low-power'`.
+- Environment dirender sekali (`frames={1}`), resolusi 128 di HP, 256 di desktop.
+- Rendering **berhenti** (`frameloop="never"`) saat area avatar keluar layar atau tab tidak aktif.
+- `prefers-reduced-motion`: `frameloop="demand"`, kanvas hanya menggambar saat state berubah.
 - Zoom dan geser kamera dimatikan; putar dibatasi sudut vertikal.
-- `prefers-reduced-motion`: `frameloop="demand"`, kanvas hanya menggambar saat emosi berganti.
-- Tidak ada bayangan real-time; bayangan lantai berupa lingkaran transparan.
-- Placeholder ±30 mesh, geometri kecil.
+- GLB tidak di-clone (satu avatar); `delta` dibatasi supaya animasi tidak melompat setelah tab aktif lagi.
 
 ## Keamanan
 
@@ -85,12 +115,24 @@ yang tidak ada dengan `index.html` (status 200). Jadi `text/html` dianggap "tida
 - Chat AI nanti: API key **wajib** di server (Netlify Functions + environment variable Netlify),
   tidak pernah di kode frontend atau variabel `VITE_*` (semua `VITE_*` ikut terkirim ke browser).
 
-## Menambah emosi
+## Menambah gerakan atau ekspresi
 
-1. Tambah ID di `EmotionId` (`src/types/avatar.ts`).
-2. Tambah entri di `EMOTIONS` dan `EMOTION_ORDER` (`src/data/emotions.ts`).
-3. TypeScript akan menandai tempat lain yang perlu diisi.
-4. Perbarui `docs/emotion-specification.md`.
+1. Tambah ID di `AvatarAction` / `AvatarExpression` (`src/character/types.ts`).
+2. Tambah label di `catalog.ts`, pola klip atau resep morph di `mapping.ts`.
+3. Tambah pose placeholder di `src/components/avatar/placeholderPoses.ts`.
+4. TypeScript menandai tempat lain yang perlu diisi. Jalankan `npm test`.
+5. Perbarui `docs/emotion-specification.md`.
+
+## Memeriksa GLB
+
+```bash
+npm run inspect:glb -- public/models/bapak-pajak.glb          # laporan teks
+npm run inspect:glb -- public/models/bapak-pajak.glb --json   # untuk disimpan
+```
+
+Melaporkan hierarki, material dan tekstur, skeleton, klip, morph target, ukuran file,
+arah model, ekstensi kompresi, dan info lisensi yang tertanam di `asset.copyright`.
+Info lisensi dari Meshy belum tentu tertanam di file; dokumen lisensinya tetap perlu dari akun Meshy.
 
 ## Mengganti warna brand
 
@@ -103,13 +145,24 @@ Warna ada di dua tempat yang harus sama: `src/styles/tokens.css` (UI) dan
 Netlify: sambungkan repo, build `npm run build`, publish `dist` (sudah di `netlify.toml`).
 Tidak perlu variabel lingkungan untuk Sprint 1.
 
-## Pengujian yang sudah dilakukan
+## Pengujian
 
-- `npm run build` (termasuk `tsc -b`): lolos, 0 error TypeScript.
-- `npm run lint`: lolos.
-- `npm run dev` dan `npm run preview`: halaman, font, dan modul terlayani (HTTP 200).
-  Alamat model yang tidak ada dibalas `text/html`, sesuai logika cek model.
-- Uji adegan 3D di Node dengan `@react-three/test-renderer` (tanpa disimpan di proyek):
-  placeholder membentuk 31 mesh, kelima emosi mencapai nilai target mulut dan lengan.
-- Belum diuji: tampilan di browser sungguhan (browser uji tidak bisa dipasang di lingkungan
-  pembuatan). Ikuti "Cara uji manual" di README.
+Otomatis (`npm test`, 15 tes, memakai GLB uji dari `scripts/make-test-glb.mjs`, bukan model asli):
+
+- Inspeksi: skeleton, klip, morph, arah, lisensi terbaca; file bukan GLB ditolak.
+- Deteksi kemampuan: hanya yang ada di file; model tanpa klip/morph = tanpa gerakan/ekspresi.
+- Store: permintaan yang tidak didukung jatuh ke idle / netral.
+- Animasi: crossfade idle → berpikir (bobot di tengah transisi antara 0 dan 1, lalu 0), menyapa
+  sekali lalu kembali ke idle, gerakan tanpa klip jatuh ke idle, tanpa klip sama sekali = pose bawaan,
+  perubahan ekspresi tidak mengulang klip, dispose melepas langganan dan cache mixer.
+- Ekspresi: morphTargetInfluences menuju resep dan kembali 0 saat dispose; model tanpa morph aman.
+- Gagal muat: GLB rusak dan GLB terpotong ditolak loader (lalu ErrorBoundary menampilkan placeholder).
+- Memori: 200x buat-buang pengendali, heap tumbuh < 30 MB, tidak ada langganan tertinggal.
+
+Lainnya:
+
+- `npm run build` (termasuk `tsc -b`) dan `npm run lint`: lolos.
+- Placeholder diuji di Node dengan `@react-three/test-renderer` (tidak disimpan di proyek):
+  tiap gerakan mencapai pose target, menyapa kembali ke idle setelah ±2,2 detik.
+- **Belum diuji:** tampilan dan frame rate di browser/HP sungguhan, dan semua yang bergantung
+  pada GLB asli (belum diterima). Ikuti "Cara uji manual" di README.

@@ -1,12 +1,14 @@
 # BapakPajakID AI Avatar
 
 Fondasi web untuk maskot 3D **Bapak Pajak**, *Your Friendly Tax Companion*.
-Ini hasil **Sprint 1**: halaman, area avatar 3D, avatar placeholder, sapaan,
-tempat chat dan tombol suara (keduanya masih nonaktif), indikator emosi,
-tampilan HP dan desktop, serta dokumentasi.
+- **Sprint 1:** halaman, area avatar 3D, avatar placeholder, sapaan, tempat chat dan
+  tombol suara (nonaktif), tampilan HP dan desktop, dokumentasi.
+- **Sprint 2:** mesin karakter: pengendali gerakan (AnimationMixer) dan ekspresi
+  (morph target) yang hanya memakai kemampuan yang ada di model, alat inspeksi GLB,
+  cahaya studio lokal, optimasi HP, tes otomatis.
 
-> Status jujur Sprint 1: belum ada AI, belum ada suara, belum ada model 3D final.
-> Yang tampil adalah avatar sementara dari bentuk dasar Three.js.
+> Status jujur: belum ada AI, belum ada suara, dan **model GLB asli belum diterima**.
+> Yang tampil masih avatar sementara dari bentuk dasar Three.js, berlabel "Placeholder".
 
 ## Yang dibutuhkan
 
@@ -30,6 +32,9 @@ Perintah lain:
 | `npm run preview` | Menjalankan hasil `dist/` di http://localhost:4173 |
 | `npm run typecheck` | Hanya cek TypeScript |
 | `npm run lint` | Cek kerapian kode dengan oxlint |
+| `npm test` | Tes otomatis mesin karakter (15 tes) |
+| `npm run inspect:glb -- file.glb` | Laporan isi GLB: mesh, material, tulang, klip, morph, ukuran, arah, lisensi |
+| `npm run make:test-glb -- out.glb` | Buat GLB uji kecil (bukan Bapak Pajak) untuk mencoba mesin karakter |
 
 ## Teknologi
 
@@ -42,14 +47,15 @@ Detail versi di `package.json`, alasan arsitektur di `docs/technical-architectur
 public/
   fonts/            Font brand (OFL), disajikan sendiri
   models/           Tempat model GLB final (masih kosong)
+scripts/            inspect-glb.mjs (inspeksi), make-test-glb.mjs (model uji)
+tests/              Tes Vitest untuk mesin karakter
 src/
+  character/        Mesin karakter: store, pengendali animasi & ekspresi, deteksi kemampuan
   config/           Warna brand, teks brand, lokasi model, kamera
-  data/emotions.ts  Lima emosi dan parameter wajahnya
-  types/            Tipe TypeScript bersama
-  hooks/            Logika kecil: cek WebGL, cek model, reduced motion
+  hooks/            Logika kecil: cek WebGL, cek model, visibilitas, reduced motion
   components/
     avatar/         Area 3D: kanvas, placeholder, pemuat GLB, error/loading
-    interaction/    Sapaan, indikator emosi, chat & tombol suara (nonaktif)
+    interaction/    Sapaan, panel gerakan & ekspresi, chat & tombol suara (nonaktif)
     layout/         Header dan footer
     sections/       Seksi Tentang dan Roadmap
   styles/           Token warna, font, dan CSS halaman
@@ -60,9 +66,12 @@ netlify.toml        Pengaturan deploy (belum pernah dipakai)
 ## Memasang model 3D asli
 
 1. Pastikan lisensi model jelas (lihat `docs/character-design.md`).
-2. Ekspor sebagai GLB, beri nama `bapak-pajak.glb`.
-3. Taruh di `public/models/`.
-4. Jalankan `npm run dev`. Label di atas avatar berubah dari "Placeholder" menjadi "Model 3D".
+2. Ekspor sebagai GLB, beri nama `bapak-pajak.glb`, taruh di `public/models/`.
+3. Jalankan `npm run inspect:glb -- public/models/bapak-pajak.glb` dan simpan hasilnya.
+4. Jalankan `npm run dev`. Label di atas avatar berubah dari "Placeholder" menjadi "Model 3D",
+   dan panel "Gerakan & ekspresi" hanya mengaktifkan yang ada di file.
+5. Bila nama klip di model berbeda (mis. "Armature|Wave_01"), tambahkan polanya di
+   `src/character/mapping.ts`.
 
 Bila file rusak, halaman tetap jalan: placeholder tampil lagi dan muncul pesan kuning.
 
@@ -71,8 +80,9 @@ Bila file rusak, halaman tetap jalan: placeholder tampil lagi dan muncul pesan k
 1. `npm run dev`, buka http://localhost:5173.
 2. **Avatar:** placeholder Bapak Pajak tampil (blazer hijau, dasi merah, kacamata), label "Placeholder".
    Geser untuk memutar. Zoom dan geser kamera sengaja dimatikan.
-3. **Emosi:** klik Netral, Senang, Berpikir, Menjelaskan, Prihatin. Titik warna, teks status,
-   mulut, alis, kepala berubah; "Menjelaskan" mengangkat tangan.
+3. **Gerakan & ekspresi (placeholder):** klik Menyapa (melambai lalu kembali Diam ±2 detik),
+   Mendengarkan (kepala miring dan mengangguk), Berpikir (tangan ke dagu), Menjelaskan (lengan ke depan).
+   Klik Senang, Prihatin, Percaya diri: mulut dan alis berubah. Gerakan dan ekspresi bisa digabung.
 4. **Chat & suara:** kotak teks, tombol Kirim dan tombol Suara abu-abu dan tidak bisa diklik.
    Browser tidak meminta izin mikrofon.
 5. **Navigasi:** Avatar, Tentang, Roadmap melompat ke seksinya. bapakpajak.id membuka tab baru.
@@ -84,7 +94,11 @@ Bila file rusak, halaman tetap jalan: placeholder tampil lagi dan muncul pesan k
    Muncul pesan kuning dan placeholder tetap tampil. Hapus file itu lagi setelahnya.
 9. **Tanpa WebGL:** di Chrome buka `chrome://settings/system`, matikan akselerasi grafis, restart.
    Muncul pesan "3D belum bisa tampil di sini".
-10. `npm run build` harus selesai tanpa error.
+10. **Hemat baterai:** gulir sampai avatar tidak terlihat. Di DevTools > Performance, rendering berhenti.
+11. `npm run build`, `npm run lint` dan `npm test` harus selesai tanpa error.
+12. **Dengan model uji:** `npm run make:test-glb -- public/models/bapak-pajak.glb`, muat ulang.
+    Label "Model 3D", segitiga hijau tampil; hanya Diam, Menyapa, Berpikir dan ekspresi yang aktif,
+    Mendengarkan dan Menjelaskan abu-abu. Hapus file itu lagi setelahnya.
 
 ## Keamanan
 

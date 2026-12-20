@@ -94,6 +94,32 @@ Aturan:
 - [x] Navigasi dan kontrol jujur
 - [x] Tidak ada rahasia di frontend
 
+## 8a. Sprint 2 · Mesin karakter (disetujui 20 Des 2026)
+
+| No | Fitur brief | Status |
+| --- | --- | --- |
+| 1 | Muat GLB dengan R3F | Ada (`useGLTF`, cache, tanpa decoder dari luar) |
+| 2 | Kamera, cahaya, environment | Ada (Environment dari Lightformer, tanpa HDR luar) |
+| 3 | Pengendali animasi | Ada (`AnimationController`, AnimationMixer, crossfade 0,35 dtk) |
+| 4–8 | Idle, menyapa, mendengarkan, berpikir, menjelaskan | Siap, **tergantung klip di GLB**. Placeholder: digerakkan kode |
+| 9–11 | Ekspresi senang, prihatin, percaya diri | Siap, **tergantung morph target di GLB**. Placeholder: digerakkan kode |
+| 12 | Cadangan netral | Ada: idle → pose bawaan; ekspresi → semua morph 0 |
+| 13 | Loading dan error | Ada (Sprint 1) + tes GLB rusak/terpotong |
+| 14 | Optimasi HP | Ada: DPR adaptif, render berhenti saat tak terlihat, environment sekali render |
+
+Belum bisa dikerjakan: inspeksi model asli (file GLB belum diterima), dokumen lisensi,
+uji di desktop/HP sungguhan, uji frame rate model asli.
+
+Kriteria penerimaan Sprint 2 (dicek setelah GLB diterima):
+
+- [ ] Laporan `inspect:glb` model asli disimpan di `docs/model-report.md`
+- [ ] Dokumen lisensi model tersedia
+- [ ] Model tampil dengan label "Model 3D", tinggi dan arah benar
+- [ ] Hanya gerakan/ekspresi yang ada di file yang aktif
+- [ ] Transisi halus di desktop dan HP
+- [ ] ≥ 30 fps di HP kelas menengah
+- [x] `npm run build`, `npm run lint`, `npm test` lolos
+
 ## 9. Usulan sprint berikutnya (belum disetujui)
 
 1. **Model 3D asli:** pastikan lisensi model dari Meshy.ai, ekspor GLB, optimasi ukuran

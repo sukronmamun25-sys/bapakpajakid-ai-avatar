@@ -8,7 +8,10 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "inspect:glb": "node scripts/inspect-glb.mjs",
+    "make:test-glb": "node scripts/make-test-glb.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -25,7 +28,8 @@
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
     "typescript": "~7.0.2",
-    "vite": "^8.4.3"
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
   },
   "description": "BapakPajakID AI Avatar: fondasi web untuk maskot 3D Bapak Pajak (Sprint 1).",
   "engines": {

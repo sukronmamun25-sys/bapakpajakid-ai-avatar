@@ -1,6 +1,6 @@
-import { lazy, Suspense, useCallback, useState } from 'react'
-import type { FaceParams } from '../../types/avatar'
+import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import type { AvatarSourceState } from '../../hooks/useAvatarSource'
+import { useIsVisible } from '../../hooks/useIsVisible'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { useWebGLSupport } from '../../hooks/useWebGLSupport'
 import { ErrorBoundary } from './ErrorBoundary'
@@ -10,18 +10,19 @@ const AvatarCanvas = lazy(() => import('./AvatarCanvas'))
 
 interface Props {
   avatar: AvatarSourceState
-  face: FaceParams
 }
 
 /**
  * Area avatar 3D beserta semua keadaannya:
  * memeriksa model, memuat, siap, model gagal, WebGL tidak ada, kanvas error.
  */
-export function AvatarStage({ avatar, face }: Props) {
+export function AvatarStage({ avatar }: Props) {
   const webgl = useWebGLSupport()
   const reducedMotion = usePrefersReducedMotion()
   const [crashMessage, setCrashMessage] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
+  const frameRef = useRef<HTMLDivElement>(null)
+  const visible = useIsVisible(frameRef)
 
   const handleContextLost = useCallback(() => {
     setCrashMessage('Tampilan 3D berhenti karena kartu grafis perangkat sedang sibuk.')
@@ -43,12 +44,10 @@ export function AvatarStage({ avatar, face }: Props) {
 
       <div className="stage-chips">
         <span className={`chip chip-${avatar.source}`}>{sourceLabel}</span>
-        {avatar.source !== 'model' && webgl && !crashMessage && (
-          <span className="chip chip-quiet">Geser untuk memutar</span>
-        )}
+        {webgl && !crashMessage && <span className="chip chip-quiet">Geser untuk memutar</span>}
       </div>
 
-      <div className="stage-frame">
+      <div className="stage-frame" ref={frameRef}>
         {!webgl ? (
           <StageMessage
             title="3D belum bisa tampil di sini"
@@ -72,8 +71,8 @@ export function AvatarStage({ avatar, face }: Props) {
             <Suspense fallback={<StageLoading label="Menyiapkan area 3D…" />}>
               <AvatarCanvas
                 source={avatar.source}
-                face={face}
                 reducedMotion={reducedMotion}
+                active={visible}
                 onModelError={avatar.reportModelError}
                 onContextLost={handleContextLost}
               />

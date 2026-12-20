@@ -2,16 +2,20 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { RoundedBox } from '@react-three/drei'
 import { DoubleSide, MathUtils, type Group, type Mesh } from 'three'
+import { characterStore } from '../../character/characterStore'
+import { placeholderCapabilities } from '../../character/capabilities'
 import { CHARACTER_COLORS as C } from '../../config/brand'
-import type { FaceParams } from '../../types/avatar'
 import { createBadgeTexture } from './badgeTexture'
+import { PLACEHOLDER_FACES, PLACEHOLDER_POSES } from './placeholderPoses'
 
 interface Props {
-  face: FaceParams
   reducedMotion: boolean
 }
 
-/** Kecepatan transisi antar emosi. Makin besar makin cepat. */
+/** Lama gerakan menyapa placeholder sebelum kembali diam (detik). */
+const GREETING_SECONDS = 2.2
+
+/** Kecepatan transisi antar gerakan/ekspresi. Makin besar makin cepat. */
 const DAMPING = 6
 
 /**
@@ -20,7 +24,7 @@ const DAMPING = 6
  * kepala plontos, kacamata hitam, blazer hijau tua dengan badge,
  * dasi merah bergaris, celana krem, sepatu putih, pose A.
  */
-export function PlaceholderAvatar({ face, reducedMotion }: Props) {
+export function PlaceholderAvatar({ reducedMotion }: Props) {
   const invalidate = useThree((state) => state.invalidate)
   const body = useRef<Group>(null)
   const head = useRef<Group>(null)
@@ -28,28 +32,51 @@ export function PlaceholderAvatar({ face, reducedMotion }: Props) {
   const browRight = useRef<Mesh>(null)
   const mouth = useRef<Group>(null)
   const rightArm = useRef<Group>(null)
+  const leftArm = useRef<Group>(null)
   const eyes = useRef<Group>(null)
+  const greetingElapsed = useRef(0)
 
   const badge = useMemo(() => createBadgeTexture(), [])
   useEffect(() => () => badge?.dispose(), [badge])
 
-  // Dengan animasi dikurangi, kanvas hanya menggambar saat diminta.
+  // Placeholder mengumumkan bahwa semua gerakan dan ekspresinya digerakkan kode.
   useEffect(() => {
-    if (reducedMotion) invalidate()
-  }, [face, reducedMotion, invalidate])
+    characterStore.setCapabilities(placeholderCapabilities())
+  }, [])
+
+  // Dengan animasi dikurangi, kanvas hanya menggambar saat state berubah.
+  useEffect(() => {
+    if (!reducedMotion) return
+    invalidate()
+    return characterStore.subscribe(() => invalidate())
+  }, [reducedMotion, invalidate])
 
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime
+    const { action, expression } = characterStore.getState()
+    const face = PLACEHOLDER_FACES[expression]
+    const pose = PLACEHOLDER_POSES[action]
     const step = (current: number, target: number) =>
       reducedMotion ? target : MathUtils.damp(current, target, DAMPING, delta)
+    const motion = reducedMotion ? 0 : 1
 
-    // Kepala: miring dan mengangguk sesuai emosi.
-    if (head.current) {
-      head.current.rotation.z = step(head.current.rotation.z, face.headTilt)
-      head.current.rotation.x = step(head.current.rotation.x, face.headNod)
+    // Menyapa: sekali jalan, lalu kembali diam.
+    if (action === 'greeting') {
+      greetingElapsed.current += delta
+      if (greetingElapsed.current > GREETING_SECONDS) {
+        greetingElapsed.current = 0
+        characterStore.setAction('idle')
+      }
+    } else {
+      greetingElapsed.current = 0
     }
 
-    // Alis: ujung dalam naik saat prihatin, turun saat berpikir.
+    if (head.current) {
+      const nod = Math.sin(t * 2.2) * pose.nodAmp * motion
+      head.current.rotation.z = step(head.current.rotation.z, pose.headTilt)
+      head.current.rotation.x = step(head.current.rotation.x, pose.headNod + nod)
+    }
+
     if (browLeft.current && browRight.current) {
       browLeft.current.rotation.z = step(browLeft.current.rotation.z, face.browTilt)
       browRight.current.rotation.z = step(browRight.current.rotation.z, -face.browTilt)
@@ -64,10 +91,15 @@ export function PlaceholderAvatar({ face, reducedMotion }: Props) {
       mouth.current.scale.y = step(mouth.current.scale.y, curve)
     }
 
-    // Lengan kanan karakter terangkat saat menjelaskan.
     if (rightArm.current) {
-      rightArm.current.rotation.x = step(rightArm.current.rotation.x, -1.15 * face.armRaise)
-      rightArm.current.rotation.z = step(rightArm.current.rotation.z, -0.32 - 0.18 * face.armRaise)
+      const wave = Math.sin(t * 9) * pose.waveAmp * motion
+      const gesture = Math.sin(t * 3) * pose.gestureAmp * motion
+      rightArm.current.rotation.x = step(rightArm.current.rotation.x, pose.rightArmX + gesture)
+      rightArm.current.rotation.z = step(rightArm.current.rotation.z, pose.rightArmZ + wave)
+    }
+    if (leftArm.current) {
+      leftArm.current.rotation.x = step(leftArm.current.rotation.x, pose.leftArmX)
+      leftArm.current.rotation.z = step(leftArm.current.rotation.z, pose.leftArmZ)
     }
 
     if (reducedMotion) return
@@ -77,8 +109,7 @@ export function PlaceholderAvatar({ face, reducedMotion }: Props) {
       body.current.position.y = Math.sin(t * 1.6) * 0.004
     }
     if (eyes.current) {
-      const blink = t % 4.2 < 0.12 ? 0.15 : 1
-      eyes.current.scale.y = blink
+      eyes.current.scale.y = t % 4.2 < 0.12 ? 0.15 : 1
     }
   })
 
@@ -139,7 +170,7 @@ export function PlaceholderAvatar({ face, reducedMotion }: Props) {
       </mesh>
 
       {/* Lengan kiri karakter (sisi kanan layar), pose A */}
-      <group position={[0.25, 1.44, 0]} rotation={[0, 0, 0.32]}>
+      <group ref={leftArm} position={[0.25, 1.44, 0]} rotation={[0, 0, 0.32]}>
         <Arm />
       </group>
 

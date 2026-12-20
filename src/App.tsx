@@ -1,18 +1,14 @@
-import { useState } from 'react'
 import { AvatarStage } from './components/avatar/AvatarStage'
 import { ChatPlaceholder } from './components/interaction/ChatPlaceholder'
-import { EmotionIndicator } from './components/interaction/EmotionIndicator'
+import { AvatarControls } from './components/interaction/AvatarControls'
 import { WelcomeMessage } from './components/interaction/WelcomeMessage'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { About } from './components/sections/About'
 import { Roadmap } from './components/sections/Roadmap'
-import { DEFAULT_EMOTION, EMOTIONS } from './data/emotions'
 import { useAvatarSource } from './hooks/useAvatarSource'
-import type { EmotionId } from './types/avatar'
 
 export default function App() {
-  const [emotion, setEmotion] = useState<EmotionId>(DEFAULT_EMOTION)
   const avatar = useAvatarSource()
 
   return (
@@ -27,10 +23,10 @@ export default function App() {
             <WelcomeMessage />
           </div>
           <div className="hero-stage">
-            <AvatarStage avatar={avatar} face={EMOTIONS[emotion].face} />
+            <AvatarStage avatar={avatar} />
           </div>
           <div className="hero-emotion">
-            <EmotionIndicator current={emotion} onChange={setEmotion} canPreview={avatar.source !== 'model'} />
+            <AvatarControls />
           </div>
           <div className="hero-chat">
             <ChatPlaceholder />

@@ -74,6 +74,20 @@ Aturan:
 
 Pemasangan: taruh di `public/models/bapak-pajak.glb`.
 
+## Kemampuan yang dibutuhkan dari GLB (Sprint 2)
+
+Mesin karakter hanya menyalakan yang benar-benar ada di file:
+
+| Fitur | Data yang dibutuhkan di GLB |
+| --- | --- |
+| Diam, menyapa, mendengarkan, berpikir, menjelaskan | Skeleton + klip animasi bernama (lihat emotion-specification) |
+| Senang, prihatin, percaya diri | Morph target wajah (mis. mouthSmile, mouthFrown, browInnerUp) |
+| Kedip | Morph eyeBlinkLeft / eyeBlinkRight |
+
+Bila GLB hanya berupa mesh statis (tanpa skeleton, klip, morph), avatar tampil diam dan rapi,
+dan tombol gerakan/ekspresi dinonaktifkan. Untuk menambahnya perlu langkah terpisah:
+rigging tubuh + klip animasi, dan blendshape wajah. Ini tidak dipalsukan di kode.
+
 ## Paket aset karakter (lintas output)
 
 Keputusan Sukron (20 Des 2026): karakter ini dipakai untuk web, carousel, dan semua output

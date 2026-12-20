@@ -1,63 +1,81 @@
-# Spesifikasi Emosi · Bapak Pajak
+# Spesifikasi Gerakan & Ekspresi · Bapak Pajak
 
-Sumber data: `src/data/emotions.ts`. Tipe: `src/types/avatar.ts`.
+Versi Sprint 2 · 20 Des 2026. Sprint 1 memakai 5 "emosi" campuran; sejak Sprint 2
+gerakan tubuh dan ekspresi wajah dipisah, supaya bisa digabung (mis. menjelaskan + senang).
+
+Kode: `src/character/` (tipe, katalog, pemetaan, store, pengendali).
 
 ## Prinsip
 
-- Emosi mendukung isi, bukan hiburan. Bapak Pajak tidak pernah marah, mengejek, atau panik.
-- Perubahan halus (transisi ±0,5 detik), bukan melompat.
-- Saat pengguna meminta animasi dikurangi (prefers-reduced-motion), emosi tetap berganti
-  tapi tanpa transisi dan tanpa gerak diam.
-- Sprint 1: emosi dipilih **manual** lewat tombol pratinjau. Belum ada AI yang memilih.
+- **Jujur terhadap model.** Gerakan/ekspresi hanya tersedia bila datanya ada di GLB
+  (klip animasi atau morph target). Yang tidak ada: tombolnya abu-abu, dan permintaan
+  dari kode jatuh ke keadaan netral.
+- Ekspresi mendukung isi. Bapak Pajak tidak pernah marah, mengejek, atau panik.
+- Perpindahan halus: crossfade 0,35 detik antar klip, morph wajah berubah bertahap.
+- `prefers-reduced-motion`: tanpa crossfade, tanpa gerak diam, tanpa kedip; perubahan langsung.
+- Belum ada AI yang memilih. Panel "Gerakan & ekspresi" adalah pratinjau manual.
 
-## Lima emosi
+## Gerakan (`AvatarAction`)
 
-| ID | Label | Teks indikator | Warna titik | Kapan dipakai (rencana) |
-| --- | --- | --- | --- | --- |
-| `netral` | Netral | Siap mendengarkan. | `#0F9D6B` | Default, menunggu pertanyaan |
-| `senang` | Senang | Ikut senang, urusanmu beres. | `#E0A526` | Pengguna paham, hitungan cocok, ucapan terima kasih |
-| `berpikir` | Berpikir | Sedang menimbang aturannya. | `#4A7FB5` | Saat jawaban sedang disiapkan |
-| `menjelaskan` | Menjelaskan | Menerangkan langkah demi langkah. | `#0A7A52` | Saat memberi penjelasan atau langkah |
-| `prihatin` | Prihatin | Mengerti ini bikin pusing. | `#B5523B` | Pengguna bingung, kena denda, tenggat mepet |
+| ID | Label | Jenis | Nama klip yang dicari di GLB |
+| --- | --- | --- | --- |
+| `idle` | Diam | berulang, **cadangan netral** | idle, breath, stand |
+| `greeting` | Menyapa | sekali jalan, lalu kembali ke idle | greet, wave, hello, salam, sapa |
+| `listening` | Mendengarkan | berulang | listen, dengar, nod, angguk |
+| `thinking` | Berpikir | berulang | think, pikir, ponder |
+| `explaining` | Menjelaskan | berulang | explain, jelas, talk, present, gesture |
 
-## Parameter wajah (placeholder)
+Pencarian tidak peka huruf besar/kecil; klip pertama yang cocok dipakai, satu klip tidak dipakai
+dua kali. Nama lain cukup ditambah di `src/character/mapping.ts`.
 
-| ID | mouthCurve | browTilt | browLift | headTilt | headNod | armRaise |
-| --- | --- | --- | --- | --- | --- | --- |
-| netral | 0,25 | 0 | 0 | 0 | 0 | 0 |
-| senang | 1 | 0 | 0,012 | 0,06 | -0,04 | 0 |
-| berpikir | -0,1 | -0,18 | 0,008 | -0,12 | 0,05 | 0 |
-| menjelaskan | 0,45 | 0 | 0,016 | 0 | -0,03 | 1 |
-| prihatin | -0,6 | 0,22 | 0,004 | 0,1 | 0,08 | 0 |
+Aturan cadangan:
+1. Klip gerakan tidak ada → putar klip `idle`.
+2. Klip `idle` pun tidak ada → model diam di pose bawaannya (netral).
 
-Arti:
+## Ekspresi (`AvatarExpression`)
 
-- `mouthCurve` -1..1: positif senyum, negatif cemberut. Nilai di bawah 0,15 dinaikkan ke ±0,15 supaya mulut tetap terlihat.
-- `browTilt` radian: positif = ujung dalam alis naik (prihatin), negatif = turun (berpikir).
-- `browLift` meter: alis naik sedikit.
-- `headTilt` radian: kepala miring ke samping. `headNod` radian: mengangguk.
-- `armRaise` 0..1: lengan kanan karakter terangkat ke depan (menjelaskan).
+| ID | Label | Warna indikator | Morph target (nama ARKit) · bobot |
+| --- | --- | --- | --- |
+| `neutral` | Netral | `#0F9D6B` | semua morph yang dikelola → 0 (**cadangan netral**) |
+| `happy` | Senang | `#E0A526` | mouthSmileLeft/Right 0,7 · cheekSquintLeft/Right 0,3 |
+| `concerned` | Prihatin | `#B5523B` | browInnerUp 0,7 · mouthFrownLeft/Right 0,4 |
+| `confident` | Percaya diri | `#0A7A52` | mouthSmileLeft/Right 0,3 · browOuterUpLeft/Right 0,2 · mouthPressLeft/Right 0,2 |
 
-Hasil uji (Node, 120 frame per emosi): skala mulut dan rotasi lengan mencapai nilai target
-untuk kelima emosi.
+Juga dikenali: `mouthSmile_L/_R`, `mouthFrown_L/_R`, serta morph bernama `happy`, `smile`,
+`concerned`, `sad`, `confident`. Ekspresi dianggap didukung bila **minimal satu** morph
+dari resepnya ada di model. Bila hanya sebagian ada, hanya bagian itu yang bergerak.
 
-## Gerak diam
+Kedip: bila model punya `eyeBlinkLeft`/`eyeBlinkRight` (atau `eyeBlink_L/_R`, `blink`),
+mata berkedip setiap 4,2 detik. Bila tidak ada, tidak ada kedip.
 
-- Napas: badan naik-turun 4 mm, periode ±4 detik.
-- Kedip: mata menyipit 0,12 detik setiap 4,2 detik.
+## Avatar placeholder
 
-## Rencana untuk model asli
+Placeholder (bentuk dasar, berlabel "Placeholder") menggerakkan semua gerakan dan ekspresi
+lewat kode sebagai contoh. Parameternya ada di `src/components/avatar/placeholderPoses.ts`:
+lengan kanan melambai (menyapa), kepala miring dan mengangguk (mendengarkan), tangan kiri ke dagu
+(berpikir), lengan kanan ke depan dengan gestur (menjelaskan); mulut, alis untuk ekspresi.
+Ini **bukan** kemampuan model asli.
 
-| Placeholder | Model asli (usulan) |
-| --- | --- |
-| mouthCurve | Morph target `mouthSmile` / `mouthFrown` |
-| browTilt, browLift | Morph target `browInnerUp`, `browDown` |
-| headTilt, headNod | Rotasi tulang `Head` / `Neck` |
-| armRaise | Klip animasi `explain` |
+## Antarmuka untuk modul lain (nanti AI)
 
-Nama morph target mengikuti konvensi ARKit bila generator/rigging mendukungnya.
+```ts
+import { characterStore } from './character/characterStore'
 
-## Aturan pemilihan otomatis (belum dibangun)
+characterStore.setAction('explaining')     // → false bila model tidak punya klipnya
+characterStore.setExpression('concerned')  // → false bila model tidak punya morph-nya
+characterStore.getState()                  // { action, expression, capabilities }
+```
 
-Akan ditentukan saat chat AI dirancang. Usulan awal: server mengembalikan jawaban plus satu
-`EmotionId`; frontend hanya menerima nilai yang ada di daftar di atas, selain itu jatuh ke `netral`.
+Modul AI nanti hanya perlu memetakan jawabannya ke salah satu ID di atas.
+Store tidak tahu apa-apa soal AI, suara, atau React.
+
+## Rencana pemakaian (belum dibangun)
+
+| Situasi percakapan | Gerakan | Ekspresi |
+| --- | --- | --- |
+| Pengguna membuka halaman | greeting | happy |
+| Pengguna mengetik | listening | neutral |
+| Jawaban disiapkan | thinking | neutral |
+| Jawaban tampil | explaining | confident |
+| Topik denda / tenggat | explaining | concerned |
+| Masalah beres | idle | happy |
