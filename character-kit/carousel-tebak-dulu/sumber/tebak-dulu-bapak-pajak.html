@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Bri;font-weight:400;src:url(fonts/bricolage-grotesque-latin-400-normal.ttf)}
+@font-face{font-family:Bri;font-weight:700;src:url(fonts/bricolage-grotesque-latin-700-normal.ttf)}
+@font-face{font-family:Bri;font-weight:800;src:url(fonts/bricolage-grotesque-latin-800-normal.ttf)}
+@font-face{font-family:Han;font-weight:400;src:url(fonts/hanken-grotesk-latin-400-normal.ttf)}
+@font-face{font-family:Han;font-weight:500;src:url(fonts/hanken-grotesk-latin-500-normal.ttf)}
+@font-face{font-family:Han;font-weight:700;src:url(fonts/hanken-grotesk-latin-700-normal.ttf)}
+@font-face{font-family:Han;font-weight:800;src:url(fonts/hanken-grotesk-latin-800-normal.ttf)}
+@font-face{font-family:Mono;font-weight:400;src:url(fonts/GeistMono-Regular.ttf)}
+@font-face{font-family:Mono;font-weight:700;src:url(fonts/GeistMono-Bold.ttf)}
+@page{size:1080px 1440px;margin:0}
+/* Palet Ivory */
+:root{--bg:#F4F1E8;--head:#15241B;--hlbg:#126B50;--hlfg:#FFFFFF;--card:#FFFFFF;--label:#46534B;--edge:#15241B;--ctabg:#15241B;--ctafg:#FFFFFF;--mint:#E4EDE5;--jade:#126B50;--koral:#F36A50;--ivory:#F4F1E8;--line:#D9DED5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Han;color:var(--head)}
+.slide{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--bg);page-break-after:always}
+.slide:last-child{page-break-after:auto}
+.grid{position:absolute;left:0;top:0;width:1080px;height:1440px;background-image:linear-gradient(rgba(18,107,80,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(18,107,80,.07) 1px,transparent 1px);background-size:54px 54px}
+/* bayangan tinta (pengganti box-shadow) */
+.sh{position:relative}
+.sh::before{content:"";position:absolute;left:6px;top:7px;right:-6px;bottom:-7px;background:var(--edge);border-radius:inherit;z-index:-1}
+.pill{position:absolute;top:64px;left:72px;background:#fff;border:3px solid var(--edge);border-radius:999px;padding:12px 26px 12px 18px;font:700 26px Han}
+.pill svg{width:38px;height:38px;vertical-align:middle;margin-right:10px}
+.mark{position:absolute;top:56px;right:72px;width:76px;height:76px}
+.count{position:absolute;top:80px;right:172px;font:700 24px Mono;color:var(--label)}
+.lock{position:absolute;bottom:48px;left:72px;font:400 27px Han;color:var(--head)}
+.lock svg{width:30px;height:30px;vertical-align:middle;margin-right:10px}
+.lock b{font-weight:800}
+.next{position:absolute;bottom:44px;right:72px;font:700 22px Mono;color:#fff;background:var(--jade);border-radius:999px;padding:10px 22px}
+h1,h2{font-family:Bri;font-weight:800;letter-spacing:-0.025em;line-height:1.04}
+.hl{background:var(--hlbg);color:var(--hlfg);border-radius:18px;padding:0 16px}
+.tag{display:inline-block;font:700 22px Mono;letter-spacing:1px;text-transform:uppercase;color:var(--jade);background:#fff;border:2px solid var(--jade);border-radius:10px;padding:6px 14px}
+.stamp{font:400 19px/1.45 Mono;color:var(--label);border-top:2px solid var(--line);padding-top:14px}
+/* cover */
+.c-h{position:absolute;top:176px;left:72px;right:40px;font-size:82px}
+.c-sub{position:absolute;top:476px;left:72px;width:560px;font:500 30px/1.38 Han;color:var(--label)}
+.hand{position:absolute;top:500px;right:70px;width:300px;font:700 30px Bri;color:var(--jade);transform:rotate(-7deg);text-align:center}
+.scene{position:absolute;left:0;top:650px;width:1080px;height:600px}
+.sign{position:absolute;width:300px;min-height:118px;background:#fff;border:3px solid var(--edge);border-radius:22px;padding:22px 20px 20px 92px;font:700 26px/1.25 Han}
+.sign b{position:absolute;left:18px;top:28px;width:58px;height:58px;line-height:58px;text-align:center;border-radius:16px;background:var(--jade);color:#fff;font:800 34px Bri}
+.post{position:absolute;width:14px;background:var(--label);border:3px solid var(--edge);border-top:none}
+.medal{position:absolute;width:170px;height:170px;border-radius:50%;background:#fff;border:6px solid var(--jade);overflow:hidden}
+.medal-name{position:absolute;font:700 22px Mono;background:var(--edge);color:#fff;border-radius:999px;padding:6px 18px}
+.banner{position:absolute;left:72px;right:72px;bottom:110px;background:var(--ctabg);color:var(--ctafg);border-radius:26px;padding:26px 34px;font:800 36px Bri}
+.banner span{position:absolute;right:34px;top:30px;font:700 28px Mono}
+/* interior */
+.in-h{position:absolute;top:180px;left:72px;right:72px;font-size:68px}
+.who{font:700 21px Mono;color:var(--jade);margin-bottom:8px}
+.bubble{background:#fff;border-radius:6px 28px 28px 28px;padding:22px 28px;font:500 31px/1.36 Han;width:840px;margin-bottom:20px;border:3px solid var(--edge)}
+.fact{background:#fff;border:3px solid var(--edge);border-left:16px solid var(--jade);border-radius:24px;padding:26px 30px;font:600 29px/1.38 Han}
+.fact b.big{display:block;font:800 40px/1.08 Bri;margin-bottom:10px}
+.opt{background:#fff;border:3px solid var(--edge);border-radius:22px;padding:30px 24px 24px 108px;font:600 30px/1.3 Han;min-height:100px;margin-bottom:22px}
+.opt b{position:absolute;left:22px;top:18px;width:64px;height:64px;line-height:64px;text-align:center;border-radius:16px;background:var(--jade);color:#fff;font:800 36px Bri}
+.opt.ok{background:#fff;border:4px solid var(--jade)}
+.opt.no{padding:14px 20px 14px 90px;font:500 25px/1.34 Han;min-height:76px;margin-bottom:14px}
+.opt.no b{width:50px;height:50px;line-height:50px;font-size:26px;left:18px;top:12px;background:var(--line);color:var(--head)}
+.chip{display:inline-block;font:700 21px Mono;border-radius:999px;padding:5px 14px;background:var(--jade);color:#fff;margin-left:10px;vertical-align:middle}
+.num{display:inline-block;background:#fff;border:3px solid var(--edge);border-radius:18px;padding:16px 22px;margin-right:16px}
+.num small{display:block;font:700 20px Mono;color:var(--label);margin-bottom:4px}
+.num span{font:800 40px Bri}
+.eq{display:table;width:100%;border-spacing:12px 0;margin-left:-12px}
+.eq > div{display:table-cell;vertical-align:middle;background:#fff;border:3px solid var(--edge);border-radius:20px;padding:16px 10px;text-align:center;font:600 22px/1.3 Han}
+.eq > div.op{background:none;border:none;font:800 44px Bri;color:var(--jade);width:40px;padding:0}
+.eq em{display:block;font:700 30px Mono;font-style:normal;color:var(--head);margin-bottom:4px}
+.eq > div.res{background:var(--jade);color:#fff;border-color:var(--edge)}
+.eq > div.res em{color:#fff}
+.ck{position:relative;background:#fff;border:3px solid var(--edge);border-radius:24px;padding:22px 26px 22px 106px;margin-bottom:22px}
+.ck .n{position:absolute;left:24px;top:24px;width:60px;height:60px;line-height:60px;text-align:center;border-radius:50%;background:var(--jade);color:#fff;font:800 32px Bri}
+.ck h3{font:800 31px/1.15 Bri;margin-bottom:6px}
+.ck p{font:500 24px/1.4 Han;color:var(--label)}
+.story{background:var(--edge);color:#fff;border-radius:24px;padding:24px 28px}
+.story .who{color:#E4EDE5}
+.story p{font:500 26px/1.42 Han}
+.rw{position:absolute;width:450px;height:330px;background:#fff;border:3px solid var(--edge);border-radius:28px;padding:30px 28px}
+.rw .ic{width:64px;height:64px;margin-bottom:16px}
+.rw h3{font:800 33px/1.1 Bri;margin-bottom:10px}
+.rw p{font:500 23px/1.38 Han;color:var(--label)}
+.rw .url{font:400 18px Mono;color:var(--jade);margin-top:10px;display:block}
+.rw .t{position:absolute;top:26px;right:22px;font:700 18px Mono;border-radius:999px;padding:5px 12px;background:var(--bg);color:var(--jade)}
+.cta{display:inline-block;background:var(--ctabg);color:var(--ctafg);border:4px solid var(--edge);border-radius:999px;padding:30px 60px;font:800 64px Bri;letter-spacing:-1px}
+
+/* karakter Bapak Pajak (gambar draf dari character sheet) */
+.bp{position:absolute;border-radius:50%;background-color:#fff;background-size:cover;background-position:center 18%;border:6px solid var(--jade)}
+.bp-card{position:absolute;border-radius:28px;background-color:#fff;background-size:cover;background-position:center top;border:3px solid var(--edge)}
+.bp-name{position:absolute;font:700 22px Mono;background:var(--edge);color:#fff;border-radius:999px;padding:6px 18px}
+.say{position:absolute;background:#fff;border:3px solid var(--edge);border-radius:24px 24px 24px 6px;padding:16px 22px;font:700 26px/1.3 Han}
+.ctak{display:inline-block;background:#F36A50;color:#15241B;border:4px solid var(--edge);border-radius:999px;padding:30px 60px;font:800 64px Bri;letter-spacing:-1px}
+.flow3{display:table;width:100%;border-spacing:12px 0;margin-left:-12px}
+.flow3 > div{display:table-cell;vertical-align:middle;background:#fff;border:3px solid var(--edge);border-radius:20px;padding:16px 12px;text-align:center;font:600 23px/1.3 Han}
+.flow3 > div.op{background:none;border:none;font:800 40px Bri;color:var(--jade);width:36px;padding:0}
+.flow3 em{display:block;font:700 26px Mono;font-style:normal;color:var(--jade);margin-bottom:4px}
+.flow3 > div.res{background:var(--jade);color:#fff}
+.flow3 > div.res em{color:#fff}
+</style></head><body>
+
+<!-- simbol -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="kr" viewBox="0 0 100 100">
+   <path d="M6 94 L6 26 Q6 8 24 8 L70 8 L94 32 L94 76 Q94 94 76 94 Z" fill="#126B50"/>
+   <path d="M70 8 L70 24 Q70 32 78 32 L94 32 Z" fill="#E4EDE5"/>
+   <circle cx="50" cy="58" r="9.5" fill="#F4F1E8"/>
+   <path d="M27 58 A23 23 0 1 1 50 81" fill="none" stroke="#F4F1E8" stroke-width="7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pad" viewBox="0 0 48 48">
+   <rect x="3" y="14" width="42" height="24" rx="12" fill="#126B50" stroke="#15241B" stroke-width="3"/>
+   <path d="M13 21v10M8 26h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+   <circle cx="32" cy="23" r="3" fill="#F36A50"/><circle cx="37" cy="29" r="3" fill="#fff"/>
+  </symbol>
+  <symbol id="jaka" viewBox="0 0 170 170">
+   <rect width="170" height="170" fill="#E4EDE5"/>
+   <path d="M18 170 Q22 118 85 112 Q148 118 152 170 Z" fill="#126B50"/>
+   <path d="M70 112 L85 134 L100 112 Z" fill="#fff"/>
+   <rect x="74" y="92" width="22" height="24" rx="8" fill="#E2B48A"/>
+   <ellipse cx="85" cy="70" rx="34" ry="38" fill="#EBC199"/>
+   <path d="M50 66 Q50 30 86 30 Q120 30 120 64 Q112 48 86 48 Q62 48 50 66Z" fill="#2B2420"/>
+   <circle cx="72" cy="74" r="4" fill="#15241B"/><circle cx="98" cy="74" r="4" fill="#15241B"/>
+   <path d="M76 96 Q85 91 94 96" stroke="#15241B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+   <path d="M62 60 Q70 54 78 58" stroke="#2B2420" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M92 56 Q100 52 108 58" stroke="#2B2420" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <rect x="60" y="66" width="22" height="16" rx="6" fill="none" stroke="#15241B" stroke-width="3"/>
+   <rect x="88" y="66" width="22" height="16" rx="6" fill="none" stroke="#15241B" stroke-width="3"/>
+   <path d="M82 73h6" stroke="#15241B" stroke-width="3"/>
+   <text x="128" y="44" font-family="Bri" font-weight="800" font-size="34" fill="#126B50">?</text>
+  </symbol>
+ </defs>
+</svg>
+
+
+<!-- ===== SLIDE 1 COVER ===== -->
+<div class="slide" id="s1">
+ <div class="grid"></div>
+ <div class="pill sh"><svg viewBox="0 0 48 48"><use href="#pad"/></svg>Game Edukasi</div>
+ <svg class="mark" viewBox="0 0 100 100"><use href="#kr"/></svg>
+ <h1 class="c-h">Gaji sama tiap bulan,<br>kok PPh 21<br><span class="hl">Desember beda?</span></h1>
+ <p class="c-sub">Tebak dulu alasannya sebelum slip dibagikan.</p>
+ <div class="hand">cuma 1 yang benar</div>
+ <div class="scene">
+  <svg width="1080" height="600" viewBox="0 0 1080 600" style="position:absolute;left:0;top:0">
+   <path d="M0 420 Q180 340 360 400 T720 380 T1080 360 L1080 600 L0 600Z" fill="#E4EDE5"/>
+   <path d="M0 500 Q260 430 540 480 T1080 470 L1080 600 L0 600Z" fill="rgba(18,107,80,.16)"/>
+   <g fill="#fff"><ellipse cx="140" cy="60" rx="60" ry="22"/><ellipse cx="180" cy="48" rx="40" ry="24"/><ellipse cx="930" cy="80" rx="64" ry="22"/></g>
+   <g fill="none" stroke="#D9DED5" stroke-width="58" stroke-linecap="round">
+    <path d="M540 600 L540 520 Q540 450 300 400 L250 330"/>
+    <path d="M540 520 Q540 450 780 400 L830 330"/>
+    <path d="M540 470 Q500 270 290 150"/>
+    <path d="M540 470 Q580 270 790 150"/>
+   </g>
+   <g fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 16">
+    <path d="M540 600 L540 520 Q540 450 300 400 L250 330"/><path d="M540 520 Q540 450 780 400 L830 330"/>
+    <path d="M540 470 Q500 270 290 150"/><path d="M540 470 Q580 270 790 150"/>
+   </g>
+   <g fill="#126B50"><circle cx="70" cy="470" r="34"/><circle cx="110" cy="480" r="26"/><circle cx="1000" cy="440" r="32"/><circle cx="960" cy="455" r="24"/></g>
+  </svg>
+  <div class="post" style="left:183px;top:118px;height:60px"></div>
+  <div class="post" style="left:883px;top:118px;height:60px"></div>
+  <div class="post" style="left:183px;top:338px;height:60px"></div>
+  <div class="post" style="left:883px;top:338px;height:60px"></div>
+  <div class="sign sh" style="left:40px;top:0"><b>A</b>Ada TER khusus Desember</div>
+  <div class="sign sh" style="left:740px;top:0"><b>B</b>Dihitung ulang setahun</div>
+  <div class="sign sh" style="left:40px;top:220px"><b>C</b>Ada denda akhir tahun</div>
+  <div class="sign sh" style="left:740px;top:220px"><b>D</b>Salah input payroll</div>
+  <div class="bp" style="left:445px;top:270px;width:190px;height:190px;background-image:url(img/thinking.png)"></div>
+  <div class="bp-name" style="left:452px;top:470px">Bapak Pajak</div>
+ </div>
+ <div class="banner">Tebak bareng Bapak Pajak <span>geser →</span></div>
+ <div class="lock"><svg viewBox="0 0 100 100"><use href="#kr"/></svg>bapak<b>pajak.id</b></div>
+</div>
+
+<!-- ===== SLIDE 2 MISI ===== -->
+<div class="slide" id="s2">
+ <div class="grid"></div>
+ <div class="pill sh"><svg viewBox="0 0 48 48"><use href="#pad"/></svg>Misi</div>
+ <div class="count">2/7</div><svg class="mark" viewBox="0 0 100 100"><use href="#kr"/></svg>
+ <h2 class="in-h">Potongan Desember <span class="hl">boleh beda</span> dari bulan lain</h2>
+ <div style="position:absolute;top:430px;left:72px;right:72px">
+  <div class="who">PESERTA SOSIALISASI PPh 21 · DES 2026</div>
+  <div class="bubble">"Jadi potongan pajak kita harusnya sama ya, untuk bulan Desember dan bulan sebelumnya?"</div>
+  <div class="fact sh" style="margin-top:24px;margin-right:250px"><b class="big">Jawaban singkatnya: nggak harus sama.</b>Januari sampai November dipotong pakai tarif bulanan (TER). Desember dihitung ulang untuk setahun penuh.</div>
+ </div>
+ <div class="bp" style="right:72px;top:820px;width:210px;height:210px;background-image:url(img/concerned.png)"></div>
+ <div class="say" style="right:72px;top:1050px;width:300px">"Wajar kalau bingung. Kita bedah pelan-pelan."</div>
+ <div class="lock"><svg viewBox="0 0 100 100"><use href="#kr"/></svg>bapak<b>pajak.id</b></div>
+ <div class="next">tebak di slide 3 →</div>
+</div>
+
+<!-- ===== SLIDE 3 ROLE-PLAY ===== -->
+<div class="slide" id="s3">
+ <div class="grid"></div>
+ <div class="pill sh"><svg viewBox="0 0 48 48"><use href="#pad"/></svg>Role-play</div>
+ <div class="count">3/7</div><svg class="mark" viewBox="0 0 100 100"><use href="#kr"/></svg>
+ <div class="bp" style="left:72px;top:176px;width:150px;height:150px;background-image:url(img/confused.png)"></div>
+ <p style="position:absolute;top:188px;left:252px;right:72px;font:500 30px/1.4 Han">Sebagai <b>HR</b>, kamu ditanya karyawan yang gajinya sama dari Januari. Apa jawabanmu?</p>
+ <h2 style="position:absolute;top:420px;left:72px;right:72px;font-size:62px">Kenapa potongan<br><span class="hl">Desember beda?</span></h2>
+ <div style="position:absolute;top:640px;left:72px;right:72px">
+  <div class="opt sh"><b>A</b>Desember punya tabel TER khusus yang lebih tinggi.</div>
+  <div class="opt sh"><b>B</b>Desember dihitung ulang setahun, lalu dikurangi potongan Jan–Nov.</div>
+  <div class="opt sh"><b>C</b>Ada denda akhir tahun yang ikut dipotong di Desember.</div>
+  <div class="opt sh"><b>D</b>Pasti ada salah input payroll yang perlu dikoreksi.</div>
+ </div>
+ <div style="position:absolute;bottom:118px;left:72px;font:700 29px Bri;color:var(--jade);transform:rotate(-2deg)">Pegang jawabanmu, cocokkan di slide berikutnya</div>
+ <div class="lock"><svg viewBox="0 0 100 100"><use href="#kr"/></svg>bapak<b>pajak.id</b></div>
+ <div class="next">cek jawaban →</div>
+</div>
+
+<!-- ===== SLIDE 4 JAWABAN ===== -->
+<div class="slide" id="s4">
+ <div class="grid"></div>
+ <div class="pill sh"><svg viewBox="0 0 48 48"><use href="#pad"/></svg>Jawaban</div>
+ <div class="count">4/7</div><svg class="mark" viewBox="0 0 100 100"><use href="#kr"/></svg>
+ <h2 style="position:absolute;top:178px;left:72px;right:300px;font-size:70px">Jawabannya <span class="hl">B</span></h2>
+ <div class="bp" style="right:72px;top:150px;width:190px;height:190px;background-image:url(img/explaining.png)"></div>
+ <div style="position:absolute;top:370px;left:72px;right:72px">
+  <div class="opt ok sh"><b>B</b>Desember dihitung ulang setahun, lalu dikurangi potongan Jan–Nov.<span class="chip">BENAR</span></div>
+  <div class="opt no sh"><b>A</b>Tidak ada TER khusus Desember. TER dipakai Januari sampai November.</div>
+  <div class="opt no sh"><b>C</b>Selisihnya bukan denda. Itu hasil hitung ulang setahun.</div>
+  <div class="opt no sh"><b>D</b>Belum tentu salah. Beda di Desember memang mekanismenya.</div>
+ </div>
+ <div style="position:absolute;top:900px;left:72px;right:72px">
+  <div class="tag" style="margin-bottom:18px">Alurnya</div>
+  <div class="flow3">
+   <div><em>1</em>PPh 21 setahun pakai tarif Pasal 17</div><div class="op">-</div>
+   <div><em>2</em>Total potongan Jan–Nov (TER)</div><div class="op">=</div>
+   <div class="res"><em>3</em>Potongan Desember</div>
+  </div>
+  <p class="stamp" style="margin-top:26px">DASAR: PP 58/2023 · PMK 168/2023 PS. 13 & 15 · PER 20 DES 2026 · EDUKASI UMUM</p>
+ </div>
+ <div class="lock"><svg viewBox="0 0 100 100"><use href="#kr"/></svg>bapak<b>pajak.id</b></div>
+</div>
+
+<!-- ===== SLIDE 5 LANGKAH ===== -->
+<div class="slide" id="s5">
+ <div class="grid"></div>
+ <div class="pill sh"><svg viewBox="0 0 48 48"><use href="#pad"/></svg>Setelah ini kamu akan</div>
+ <div class="count">5/7</div><svg class="mark" viewBox="0 0 100 100"><use href="#kr"/></svg>
+ <h2 style="position:absolute;top:178px;left:72px;right:72px;font-size:66px">Cek <span class="hl">3 hal ini</span> sebelum slip dibagikan</h2>
+ <div style="position:absolute;top:420px;left:72px;right:72px">
+  <div class="ck sh"><div class="n">1</div><h3>Kumpulkan penghasilan setahun</h3><p>Gaji, tunjangan, dan bonus yang dibayar Januari sampai Desember.</p></div>
+  <div class="ck sh"><div class="n">2</div><h3>Hitung PPh 21 setahun</h3><p>Kurangi biaya jabatan, iuran pensiun, dan PTKP, lalu pakai tarif Pasal 17.</p></div>
+  <div class="ck sh"><div class="n">3</div><h3>Kurangi potongan Jan–Nov</h3><p>Hasilnya potongan Desember. Bisa lebih besar, lebih kecil, atau minus.</p></div>
+ </div>
+ <div class="story" style="position:absolute;left:72px;right:300px;top:1010px">
+  <div class="who">TIPS BAPAK PAJAK</div>
+  <p>Tulis di slip: "hasil hitung ulang setahun". Karyawan jadi tidak mengira ada potongan baru.</p>
+ </div>
+ <div class="bp" style="right:72px;top:1000px;width:200px;height:200px;background-image:url(img/confident.png)"></div>
+ <div class="lock"><svg viewBox="0 0 100 100"><use href="#kr"/></svg>bapak<b>pajak.id</b></div>
+</div>
+
+<!-- ===== SLIDE 6 REWARD ===== -->
+<div class="slide" id="s6">
+ <div class="grid"></div>
+ <div class="pill sh"><svg viewBox="0 0 48 48"><use href="#pad"/></svg>Reward</div>
+ <div class="count">6/7</div><svg class="mark" viewBox="0 0 100 100"><use href="#kr"/></svg>
+ <h2 style="position:absolute;top:178px;left:72px;right:300px;font-size:64px">Bekal untuk<br><span class="hl">cek Desember</span></h2>
+ <div class="bp" style="right:72px;top:150px;width:200px;height:200px;background-image:url(img/happy.png)"></div>
+ <div class="rw sh" style="left:72px;top:420px"><span class="t">GRATIS</span>
+  <svg class="ic" viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="10" fill="#E4EDE5" stroke="#15241B" stroke-width="3"/><path d="M20 30l8 8 16-16" stroke="#126B50" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+  <h3>Cek Kilat PPh 21 Desember</h3><p>5 pertanyaan, hasilnya surat untuk atasan.</p><span class="url">/cek-desember</span></div>
+ <div class="rw sh" style="left:558px;top:420px"><span class="t">GRATIS</span>
+  <svg class="ic" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="10" fill="#E4EDE5" stroke="#15241B" stroke-width="3"/><path d="M16 42h8V30h-8zM28 42h8V22h-8zM40 42h8V16h-8z" fill="#126B50"/></svg>
+  <h3>TER Bulanan Mix</h3><p>Cek potongan Januari sampai November.</p><span class="url">/tools/ter-bulanan-mix</span></div>
+ <div class="rw sh" style="left:72px;top:790px"><span class="t">GRATIS</span>
+  <svg class="ic" viewBox="0 0 64 64"><path d="M14 6h28l10 10v42H14z" fill="#E4EDE5" stroke="#15241B" stroke-width="3"/><path d="M22 28h20M22 36h20M22 44h12" stroke="#126B50" stroke-width="4" stroke-linecap="round"/></svg>
+  <h3>Generator Bukti Potong 1721-A1</h3><p>Simulasi hitungan masa Desember.</p><span class="url">/tools/bukti-potong-1721a1</span></div>
+ <div class="rw sh" style="left:558px;top:790px"><span class="t">GRATIS + PREMIUM</span>
+  <svg class="ic" viewBox="0 0 64 64"><path d="M6 24L32 12l26 12-26 12z" fill="#126B50" stroke="#15241B" stroke-width="3"/><path d="M16 30v12c0 6 32 6 32 0V30" fill="#E4EDE5" stroke="#15241B" stroke-width="3"/></svg>
+  <h3>Bapak Pajak Akademi</h3><p>Modul PPh 21 dan latihan soal, gaya game.</p></div>
+ <div style="position:absolute;top:1170px;left:72px;right:72px;font:600 26px/1.4 Han;color:var(--label)">Semua bisa dibuka dari <b style="color:var(--jade)">bapakpajak.id</b></div>
+ <div class="lock"><svg viewBox="0 0 100 100"><use href="#kr"/></svg>bapak<b>pajak.id</b></div>
+ <div class="next">satu langkah lagi →</div>
+</div>
+
+<!-- ===== SLIDE 7 CLOSER ===== -->
+<div class="slide" id="s7">
+ <div class="grid"></div>
+ <div class="count" style="right:72px">7/7</div>
+ <div class="bp" style="left:415px;top:130px;width:250px;height:250px;background-image:url(img/celebrating.png)"></div>
+ <h2 style="position:absolute;top:430px;left:72px;right:72px;text-align:center;font-size:76px">Mau latihan hitung<br>PPh 21 Desember?</h2>
+ <p style="position:absolute;top:640px;left:120px;right:120px;text-align:center;font:500 32px/1.45 Han;color:var(--label)">Tulis satu kata di kolom komentar. Saya kirim link latihannya di Akademi lewat DM.</p>
+ <div style="position:absolute;top:830px;left:0;right:0;text-align:center"><span class="ctak">KOMEN AKADEMI</span></div>
+ <p style="position:absolute;top:1030px;left:0;right:0;text-align:center;font:500 26px Han;color:var(--label)">Kirim ke rekan yang lagi tutup gaji Desember</p>
+ <p style="position:absolute;top:1100px;left:0;right:0;text-align:center;font:700 28px Bri;color:var(--head)">@bapakpajakid</p>
+ <p style="position:absolute;top:1146px;left:0;right:0;text-align:center;font:500 24px Han;color:var(--jade)">Teman Belajar, Partner Payroll &amp; Pajak.</p>
+ <p style="position:absolute;top:1186px;left:0;right:0;text-align:center;font:400 20px Mono;color:var(--label)">Paham Aturannya, Tepat Praktiknya.</p>
+ <div class="lock"><svg viewBox="0 0 100 100"><use href="#kr"/></svg>bapak<b>pajak.id</b></div>
+</div>
+
+</body></html>
