@@ -7,7 +7,7 @@ import type { AvatarAction, AvatarExpression, ModelCapabilities } from './types'
  *
  * Gambar di public/character/ (840 px, WebP) dibuat dari gambar ekspresi
  * 1024 px kiriman Sukron, 21 Des 2026 (asli: reference/ekspresi-2026-12-21/).
- * Menyapa dan mendengarkan belum ada gambarnya, jadi tombolnya tetap mati.
+ * Menyapa ditambah 21 Des 2026. Mendengarkan belum ada gambarnya, jadi tombolnya tetap mati.
  * Untuk menambah: taruh file di public/character/ lalu tambah baris di `entries`.
  */
 export interface SpriteEntry {
@@ -40,6 +40,7 @@ export const SPRITE_SET: SpriteSet = {
     { file: 'bapak-pajak_celebrating.webp', expression: 'celebrating' },
     { file: 'bapak-pajak_thinking.webp', action: 'thinking' },
     { file: 'bapak-pajak_explaining.webp', action: 'explaining' },
+    { file: 'bapak-pajak_greeting.webp', action: 'greeting' },
   ],
 }
 

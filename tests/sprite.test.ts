@@ -17,7 +17,8 @@ describe('avatar versi gambar', () => {
     expect(resolveSprite(SPRITE_SET, 'explaining', 'concerned')).toMatch(/explaining/)
     expect(resolveSprite(SPRITE_SET, 'idle', 'concerned')).toMatch(/concerned/)
     expect(resolveSprite(SPRITE_SET, 'idle', 'neutral')).toMatch(/neutral/)
-    expect(resolveSprite(SPRITE_SET, 'greeting', 'happy')).toMatch(/happy/) // tidak ada gambar menyapa
+    expect(resolveSprite(SPRITE_SET, 'greeting', 'happy')).toMatch(/greeting/)
+    expect(resolveSprite(SPRITE_SET, 'listening', 'happy')).toMatch(/happy/) // belum ada gambar mendengarkan
   })
 
   it('memakai gambar final, bukan draf', () => {
@@ -30,16 +31,18 @@ describe('avatar versi gambar', () => {
     expect(caps.kind).toBe('sprite')
     expect(caps.actions.thinking.source).toBe('sprite')
     expect(caps.actions.explaining.source).toBe('sprite')
-    expect(caps.actions.greeting.source).toBe('none')
+    expect(caps.actions.greeting.source).toBe('sprite')
     expect(caps.actions.listening.source).toBe('none')
     for (const e of ['happy', 'concerned', 'confident', 'surprised', 'confused', 'celebrating'] as const) {
       expect(caps.expressions[e].source).toBe('sprite')
     }
   })
 
-  it('store menolak menyapa di versi gambar dan tetap idle', () => {
+  it('store menolak mendengarkan di versi gambar dan tetap idle', () => {
     characterStore.setCapabilities(spriteCapabilities(SPRITE_SET))
-    expect(characterStore.setAction('greeting')).toBe(false)
+    expect(characterStore.setAction('greeting')).toBe(true)
+    characterStore.setAction('idle')
+    expect(characterStore.setAction('listening')).toBe(false)
     expect(characterStore.getState().action).toBe('idle')
     expect(characterStore.setExpression('celebrating')).toBe(true)
   })

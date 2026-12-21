@@ -11,7 +11,7 @@ Fondasi web untuk maskot 3D **Bapak Pajak**, *Your Friendly Tax Companion*.
   digerakkan mesin karakter yang sama. Pilihan mode di `src/config/avatar.ts`.
 
 > Status jujur: belum ada AI, belum ada suara, model GLB asli belum diterima, dan gambar
-> karakter sudah final untuk 9 ekspresi (21 Des 2026), tapi menyapa dan mendengarkan belum ada gambarnya.
+> karakter sudah final untuk 9 ekspresi dan gerakan menyapa (21 Des 2026), tapi mendengarkan belum ada gambarnya.
 
 ## Yang dibutuhkan
 
@@ -68,13 +68,13 @@ netlify.toml        Pengaturan deploy (belum pernah dipakai)
 
 ## Menambah gambar ekspresi
 
-Avatar versi gambar memakai 9 gambar final di `public/character/` (sejak 21 Des 2026).
-Menyapa dan mendengarkan belum ada gambarnya. Untuk menambah:
+Avatar versi gambar memakai 10 gambar final di `public/character/` (sejak 21 Des 2026).
+Mendengarkan belum ada gambarnya. Untuk menambah:
 
 1. Buat gambar dengan bingkai dan latar yang sama (lihat `docs/character-design.md`).
-2. Simpan sebagai WebP 840 px di `public/character/`, mis. `bapak-pajak_greeting.webp`.
+2. Simpan sebagai WebP 840 px di `public/character/`, mis. `bapak-pajak_listening.webp`.
 3. Tambah baris di `entries` pada `src/character/spriteSet.ts`, mis.
-   `{ file: 'bapak-pajak_greeting.webp', action: 'greeting' }`.
+   `{ file: 'bapak-pajak_listening.webp', action: 'listening' }`.
 4. `npm test` memastikan semua file yang disebut benar-benar ada.
 
 ## Memasang model 3D asli
@@ -96,7 +96,8 @@ Bila file rusak, halaman tetap jalan: placeholder tampil lagi dan muncul pesan k
    (Untuk melihat placeholder 3D, ubah `AVATAR_RENDERER` ke `'3d'` di `src/config/avatar.ts`.)
 3. **Gerakan & ekspresi (versi gambar):** klik Senang, Prihatin, Percaya diri, Kaget, Bingung,
    Merayakan, lalu Berpikir dan Menjelaskan: gambar berganti dengan pudar halus.
-   Menyapa dan Mendengarkan abu-abu (belum ada gambarnya).
+   Menyapa menampilkan gambar menyapa ±2 detik lalu kembali diam.
+   Mendengarkan abu-abu (belum ada gambarnya).
 4. **Chat & suara:** kotak teks, tombol Kirim dan tombol Suara abu-abu dan tidak bisa diklik.
    Browser tidak meminta izin mikrofon.
 5. **Navigasi:** Avatar, Tentang, Roadmap melompat ke seksinya. bapakpajak.id membuka tab baru.

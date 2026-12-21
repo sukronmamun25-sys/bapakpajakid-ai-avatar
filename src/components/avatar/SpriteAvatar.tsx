@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { characterStore, useCharacter } from '../../character/characterStore'
 import { allSpriteUrls, resolveSprite, spriteCapabilities, type SpriteSet } from '../../character/spriteSet'
-import { EXPRESSION_INFO, ACTION_INFO } from '../../character/catalog'
+import { EXPRESSION_INFO, ACTION_INFO, ONE_SHOT_ACTIONS } from '../../character/catalog'
 import { StageLoading } from './StageLoading'
 
 interface Props {
@@ -12,6 +12,9 @@ interface Props {
 
 /** Lama perpindahan antar gambar (ms). Sama dengan CSS .sprite-layer. */
 const FADE_MS = 260
+
+/** Lama gerakan sekali jalan (menyapa) sebelum kembali diam, sama dengan versi 3D (2,2 detik). */
+const ONE_SHOT_MS = 2200
 
 /**
  * Avatar versi gambar (2D). Tanpa Three.js, jadi ringan di HP.
@@ -30,6 +33,13 @@ export function SpriteAvatar({ set, onError }: Props) {
   useEffect(() => {
     characterStore.setCapabilities(spriteCapabilities(set))
   }, [set])
+
+  // Gerakan sekali jalan (menyapa) kembali ke diam setelah beberapa saat, seperti versi 3D.
+  useEffect(() => {
+    if (!ONE_SHOT_ACTIONS.has(action)) return
+    const timer = window.setTimeout(() => characterStore.setAction('idle'), ONE_SHOT_MS)
+    return () => window.clearTimeout(timer)
+  }, [action])
 
   // Muat semua gambar sekali di awal supaya pergantian tidak berkedip.
   useEffect(() => {
