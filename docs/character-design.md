@@ -79,22 +79,28 @@ Pemasangan: taruh di `public/models/bapak-pajak.glb`.
 Rujukan utama sejak 20 Des 2026: character sheet "The Hybrid Professional"
 (`reference/character-sheet-2026-12-20.png`) dengan 8 ekspresi, 4 pose, palet, dan contoh pemakaian.
 
-Gambar draf di `public/character/draft/` dipotong dari sheet itu (±160 px, latar hijau muda).
-Untuk versi final dibutuhkan file terpisah:
+Sejak 21 Des 2026 avatar memakai 9 gambar ekspresi 1024 × 1024 px kiriman Sukron
+(asli JPG di `reference/ekspresi-2026-12-21/`, latar krem polos #FBF5E9, figur setengah badan
+sampai paha). Versi web: WebP 840 px di `public/character/`. Versi carousel: potongan kepala
+sampai dada 512 px di `character-kit/carousel-tebak-dulu/sumber/img/`.
 
 | File | Isi | Status |
 | --- | --- | --- |
-| `bapak-pajak_neutral.webp` | Wajah tenang, mulut tertutup, tangan turun | Belum ada di sheet |
-| `bapak-pajak_happy.webp` | Senyum lebar, jempol | Draf |
-| `bapak-pajak_confident.webp` | Senyum tenang, jempol | Draf |
-| `bapak-pajak_concerned.webp` | Tangan di dagu, alis turun | Draf |
-| `bapak-pajak_surprised.webp` | Mata lebar, tanda seru | Draf |
-| `bapak-pajak_confused.webp` | Garuk kepala, tanda tanya | Draf |
-| `bapak-pajak_celebrating.webp` | Dua kepal tangan | Draf |
-| `bapak-pajak_thinking.webp` | Tangan di dagu, lihat ke atas | Draf |
-| `bapak-pajak_explaining.webp` | Tangan terbuka menjelaskan | Draf |
+| `bapak-pajak_neutral.webp` | Berdiri tegak, senyum tipis, tangan turun | Ada |
+| `bapak-pajak_happy.webp` | Senyum lebar, tangan turun | Ada |
+| `bapak-pajak_confident.webp` | Senyum tenang, tangan di saku | Ada |
+| `bapak-pajak_concerned.webp` | Tangan di dagu, alis turun | Ada |
+| `bapak-pajak_surprised.webp` | Mulut terbuka, dua tangan terangkat | Ada |
+| `bapak-pajak_confused.webp` | Garuk kepala | Ada |
+| `bapak-pajak_celebrating.webp` | Dua kepal tangan, tertawa | Ada |
+| `bapak-pajak_thinking.webp` | Tangan di dagu, lihat ke atas | Ada |
+| `bapak-pajak_explaining.webp` | Tangan terbuka menjelaskan | Ada |
 | `bapak-pajak_greeting.webp` | Melambai | Belum ada |
 | `bapak-pajak_listening.webp` | Kepala sedikit miring, menyimak | Belum ada |
+
+Detail kostum di gambar final: kacamata bingkai hitam (lensa bening), blazer hijau tua dengan
+badge "Bapak Pajak" di dada kiri, kemeja putih, dasi merah bergaris dengan penjepit perak,
+ikat pinggang cokelat, celana krem.
 
 Spesifikasi: setengah badan (bust) dengan bingkai yang sama di semua file, minimal 1024 × 1024 px,
 latar transparan (PNG) atau polos, WebP/PNG. Semua dari karakter dan gaya yang sama

@@ -5,11 +5,10 @@ import type { AvatarAction, AvatarExpression, ModelCapabilities } from './types'
 /**
  * Set gambar karakter untuk avatar versi gambar (2D).
  *
- * SEMENTARA: gambar di public/character/draft/ dipotong dari character sheet
- * (reference/character-sheet-2026-12-20.png), lebarnya hanya ±160 px.
- * Ganti dengan file resolusi tinggi (≥ 1024 px, latar polos/transparan)
- * dengan nama yang sama di public/character/, lalu ubah `draft` jadi false
- * dan `basePath` jadi '/character/'.
+ * Gambar di public/character/ (840 px, WebP) dibuat dari gambar ekspresi
+ * 1024 px kiriman Sukron, 21 Des 2026 (asli: reference/ekspresi-2026-12-21/).
+ * Menyapa dan mendengarkan belum ada gambarnya, jadi tombolnya tetap mati.
+ * Untuk menambah: taruh file di public/character/ lalu tambah baris di `entries`.
  */
 export interface SpriteEntry {
   file: string
@@ -28,11 +27,11 @@ export interface SpriteSet {
 }
 
 export const SPRITE_SET: SpriteSet = {
-  draft: true,
-  basePath: '/character/draft/',
-  // Sheet belum punya ekspresi netral; sementara pakai "Confident" (senyum tenang).
-  neutralFile: 'bapak-pajak_confident.webp',
+  draft: false,
+  basePath: '/character/',
+  neutralFile: 'bapak-pajak_neutral.webp',
   entries: [
+    { file: 'bapak-pajak_neutral.webp', expression: 'neutral' },
     { file: 'bapak-pajak_happy.webp', expression: 'happy' },
     { file: 'bapak-pajak_confident.webp', expression: 'confident' },
     { file: 'bapak-pajak_concerned.webp', expression: 'concerned' },

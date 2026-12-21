@@ -16,8 +16,13 @@ describe('avatar versi gambar', () => {
   it('gerakan menang atas ekspresi, ekspresi menang atas netral', () => {
     expect(resolveSprite(SPRITE_SET, 'explaining', 'concerned')).toMatch(/explaining/)
     expect(resolveSprite(SPRITE_SET, 'idle', 'concerned')).toMatch(/concerned/)
-    expect(resolveSprite(SPRITE_SET, 'idle', 'neutral')).toMatch(/confident/) // cadangan netral
+    expect(resolveSprite(SPRITE_SET, 'idle', 'neutral')).toMatch(/neutral/)
     expect(resolveSprite(SPRITE_SET, 'greeting', 'happy')).toMatch(/happy/) // tidak ada gambar menyapa
+  })
+
+  it('memakai gambar final, bukan draf', () => {
+    expect(SPRITE_SET.draft).toBe(false)
+    expect(allSpriteUrls(SPRITE_SET).every((u) => u.startsWith('/character/bapak-pajak_'))).toBe(true)
   })
 
   it('kemampuan hanya yang ada gambarnya', () => {

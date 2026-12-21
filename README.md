@@ -11,7 +11,7 @@ Fondasi web untuk maskot 3D **Bapak Pajak**, *Your Friendly Tax Companion*.
   digerakkan mesin karakter yang sama. Pilihan mode di `src/config/avatar.ts`.
 
 > Status jujur: belum ada AI, belum ada suara, model GLB asli belum diterima, dan gambar
-> karakter masih **draf resolusi rendah** yang dipotong dari character sheet (berlabel "Gambar · draf").
+> karakter sudah final untuk 9 ekspresi (21 Des 2026), tapi menyapa dan mendengarkan belum ada gambarnya.
 
 ## Yang dibutuhkan
 
@@ -66,12 +66,15 @@ docs/               PRD, desain karakter, spesifikasi emosi, arsitektur
 netlify.toml        Pengaturan deploy (belum pernah dipakai)
 ```
 
-## Mengganti gambar draf dengan gambar final
+## Menambah gambar ekspresi
 
-1. Siapkan file sesuai tabel di `docs/character-design.md` (≥ 1024 px, bingkai sama).
-2. Taruh di `public/character/` dengan nama yang sama.
-3. Di `src/character/spriteSet.ts`: `draft: false`, `basePath: '/character/'`,
-   dan tambahkan entri baru (mis. `greeting`, `neutral`) bila filenya ada.
+Avatar versi gambar memakai 9 gambar final di `public/character/` (sejak 21 Des 2026).
+Menyapa dan mendengarkan belum ada gambarnya. Untuk menambah:
+
+1. Buat gambar dengan bingkai dan latar yang sama (lihat `docs/character-design.md`).
+2. Simpan sebagai WebP 840 px di `public/character/`, mis. `bapak-pajak_greeting.webp`.
+3. Tambah baris di `entries` pada `src/character/spriteSet.ts`, mis.
+   `{ file: 'bapak-pajak_greeting.webp', action: 'greeting' }`.
 4. `npm test` memastikan semua file yang disebut benar-benar ada.
 
 ## Memasang model 3D asli
@@ -89,7 +92,7 @@ Bila file rusak, halaman tetap jalan: placeholder tampil lagi dan muncul pesan k
 ## Cara uji manual
 
 1. `npm run dev`, buka http://localhost:5173.
-2. **Avatar:** gambar Bapak Pajak tampil dengan label "Gambar · draf" dan bergerak naik-turun pelan.
+2. **Avatar:** gambar Bapak Pajak tampil tajam dengan label "Gambar" dan bergerak naik-turun pelan.
    (Untuk melihat placeholder 3D, ubah `AVATAR_RENDERER` ke `'3d'` di `src/config/avatar.ts`.)
 3. **Gerakan & ekspresi (versi gambar):** klik Senang, Prihatin, Percaya diri, Kaget, Bingung,
    Merayakan, lalu Berpikir dan Menjelaskan: gambar berganti dengan pudar halus.
