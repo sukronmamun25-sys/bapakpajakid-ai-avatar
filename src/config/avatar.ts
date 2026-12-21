@@ -3,7 +3,7 @@
  * Selama file tidak ditemukan, halaman memakai avatar placeholder.
  * Lihat public/models/README.md.
  */
-export const AVATAR_MODEL_URL = '/models/bapak-pajak.glb'
+export const AVATAR_MODEL_URL = `${import.meta.env.BASE_URL}models/bapak-pajak.glb`
 
 /**
  * Cara avatar ditampilkan.

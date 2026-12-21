@@ -66,6 +66,14 @@ docs/               PRD, desain karakter, spesifikasi emosi, arsitektur
 netlify.toml        Pengaturan deploy (belum pernah dipakai)
 ```
 
+## Situs (GitHub Pages)
+
+Setiap push ke `main` otomatis di-build dan dipasang ke
+https://sukronmamun25-sys.github.io/bapakpajakid-ai-avatar/ lewat
+`.github/workflows/deploy-pages.yml` (gratis karena repo publik).
+Syarat sekali saja: di GitHub, **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+Path file di kode memakai `import.meta.env.BASE_URL`, jadi jalan di lokal (`/`) dan di Pages (`/bapakpajakid-ai-avatar/`).
+
 ## Menambah gambar ekspresi
 
 Avatar versi gambar memakai 10 gambar final di `public/character/` (sejak 21 Des 2026).

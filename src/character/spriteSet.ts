@@ -28,7 +28,8 @@ export interface SpriteSet {
 
 export const SPRITE_SET: SpriteSet = {
   draft: false,
-  basePath: '/character/',
+  // BASE_URL = '/' saat lokal, '/bapakpajakid-ai-avatar/' di GitHub Pages.
+  basePath: `${import.meta.env.BASE_URL}character/`,
   neutralFile: 'bapak-pajak_neutral.webp',
   entries: [
     { file: 'bapak-pajak_neutral.webp', expression: 'neutral' },
