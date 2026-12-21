@@ -79,7 +79,7 @@ Pemasangan: taruh di `public/models/bapak-pajak.glb`.
 Rujukan utama sejak 20 Des 2026: character sheet "The Hybrid Professional"
 (`reference/character-sheet-2026-12-20.png`) dengan 8 ekspresi, 4 pose, palet, dan contoh pemakaian.
 
-Sejak 21 Des 2026 avatar memakai 10 gambar ekspresi 1024 × 1024 px kiriman Sukron
+Sejak 21 Des 2026 avatar memakai 11 gambar ekspresi 1024 × 1024 px kiriman Sukron
 (asli JPG di `reference/ekspresi-2026-12-21/`, latar krem polos #FBF5E9, figur setengah badan
 sampai paha). Versi web: WebP 840 px di `public/character/`. Versi carousel: potongan kepala
 sampai dada 512 px di `character-kit/carousel-tebak-dulu/sumber/img/`.
@@ -96,7 +96,7 @@ sampai dada 512 px di `character-kit/carousel-tebak-dulu/sumber/img/`.
 | `bapak-pajak_thinking.webp` | Tangan di dagu, lihat ke atas | Ada |
 | `bapak-pajak_explaining.webp` | Tangan terbuka menjelaskan | Ada |
 | `bapak-pajak_greeting.webp` | Tangan kanan terangkat menyapa, tersenyum | Ada (21 Des) |
-| `bapak-pajak_listening.webp` | Kepala sedikit miring, menyimak | Belum ada |
+| `bapak-pajak_listening.webp` | Tangan di dagu, senyum, menatap lawan bicara | Ada (21 Des) |
 
 Detail kostum di gambar final: kacamata bingkai hitam (lensa bening), blazer hijau tua dengan
 badge "Bapak Pajak" di dada kiri, kemeja putih, dasi merah bergaris dengan penjepit perak,
