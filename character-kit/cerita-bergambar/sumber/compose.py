@@ -86,16 +86,6 @@ def bubble(d, box, lines, target):
         y += LH
 
 
-def asisten(im, cx, bottom, h):
-    """Si Asisten: siluet jade polos tanpa wajah (AI sebagai teman)."""
-    d = ImageDraw.Draw(im)
-    r = h * 0.17
-    d.ellipse([cx - r, bottom - h, cx + r, bottom - h + 2 * r], fill=JADE)
-    bw = h * 0.5
-    d.rounded_rectangle([cx - bw / 2, bottom - h + 2 * r + h * 0.04, cx + bw / 2, bottom + 40],
-                        radius=int(bw * 0.45), fill=JADE)
-
-
 def panel(im, box, alpha=248):
     """Panel ivory lembut di belakang teks kecil supaya tidak tertimpa garis latar."""
     ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
@@ -142,14 +132,6 @@ def slide(s, total, pal_name, out):
     sx = {"kiri": 30, "tengah": (W - st.width) // 2, "kanan": W - st.width - 30}[pos]
     sy = H - ch
     head = (sx + st.width // 2, sy + int(ch * 0.04))
-
-    a = s.get("asisten")
-    other_cx = 250 if pos != "kiri" else W - 250
-    if a == "jauh":
-        asisten(im, other_cx, H - 300, 170)
-    elif a == "teman":
-        acx = sx - 120 if pos != "kiri" else sx + st.width + 120
-        asisten(im, acx, H, int(ch * 0.62))
 
     if placeholder and not cta:
         pcx = 260 if pos != "kiri" else W - 260

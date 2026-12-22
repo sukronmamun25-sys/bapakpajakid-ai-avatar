@@ -14,5 +14,5 @@ Untuk carousel baru: salin file ke `latar/latar-NN.png` sesuai nomor slide, lalu
 | ruang-sosialisasi-tangan-terangkat.png | Ruang pelatihan dari belakang, satu tangan memegang kertas | Kertas di tangan | Kanan | Pertanyaan peserta sosialisasi, Q&A |
 | kamar-malam-buku-catatan.png | Kamar sepi malam, lampu meja, buku catatan terbuka | Buku catatan | Tengah atau kanan | Kilas balik, belajar sendiri, refleksi |
 | persimpangan-jalan-dua-arah.png | Persimpangan: kiri awan badai di tumpukan kertas, kanan meja cerah | Papan arah kanan | Kiri | Pilihan, pivot, cara lama vs cara baru |
-| ruang-kerja-terang-laptop.png | Ruang kerja terang, laptop, kalkulator, tanaman | Layar laptop | Kanan (+ tempat kecil di kirinya) | Solusi, alat hitung, AI sebagai teman |
+| ruang-kerja-terang-laptop.png | Ruang kerja terang, laptop, kalkulator, tanaman | Layar laptop | Kanan | Solusi, alat hitung, kerja dengan AI |
 | rooftop-senja-santai.png | Atap senja, lampu gantung, dua bean bag, dua cangkir teh | Satu cangkir | Kanan (kiri bawah untuk CTA) | Penutup, ajakan, merayakan |

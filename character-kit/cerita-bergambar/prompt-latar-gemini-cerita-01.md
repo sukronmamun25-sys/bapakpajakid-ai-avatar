@@ -26,7 +26,7 @@ No text, no letters, no logos, no brand names, no watermarks.
 | 06 | kanan bawah | A training room seen from the back: rows of chairs with small employees, one hand raised with a question, a blank presentation screen in front. | the raised hand's payslip paper |
 | 07 | tengah bawah | A quiet, almost empty room at night with one desk lamp shining on an old open notebook and a few old books. | the notebook |
 | 08 | kiri bawah | A fork in a path: the left road leads to a stormy cloud over a pile of paperwork, the right road leads to a sunny small study corner with a laptop; a wooden signpost at the fork (no text on the signs). | the right-hand signpost |
-| 09 | kanan bawah | A bright modern workspace: laptop on a desk, a calculator, a few sticky notes, a window with plants. Leave a second empty spot just left of the standing space (for a small companion figure). | the laptop screen |
+| 09 | kanan bawah | A bright modern workspace: laptop on a desk, a calculator, a few sticky notes, a window with plants. | the laptop screen |
 | 10 | kanan bawah | A relaxed rooftop terrace at sunset with string lights, two bean bags, a low table with two cups of tea, city roofs in the background. Keep the left bottom area simple (for text). | one cup of tea |
 
 ## Setelah semua latar ada

@@ -13,7 +13,7 @@ Bedah pola, aturan visual & dialog, dan Pareto ada di dokumen template milik Suk
 - `png/` hasil render.
 
 ## Naskah (JSON)
-Per slide: `no`, `ekspresi` (celebrating, concerned, confident, confused, explaining, greeting, happy, listening, neutral, surprised, thinking), `posisi` (kiri/tengah/kanan), `gelembung` (maks 2, maks 22 kata per gelembung, maks 35 kata per slide), opsional `asisten` (`jauh` atau `teman`) dan `cta: true` untuk slide terakhir. `palet`: ivory, mint, atau jade (jade = bingkai jade, panel ivory).
+Per slide: `no`, `ekspresi` (celebrating, concerned, confident, confused, explaining, greeting, happy, listening, neutral, surprised, thinking), `posisi` (kiri/tengah/kanan), `gelembung` (maks 2, maks 22 kata per gelembung, maks 35 kata per slide), dan opsional `cta: true` untuk slide terakhir. `palet`: ivory, mint, atau jade (jade = bingkai jade, panel ivory).
 
 ## Render
     pip install pillow scipy   # sekali
