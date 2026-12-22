@@ -23,3 +23,6 @@ Font hanya Hanken Grotesk, Geist Mono, Bricolage Grotesque (folder `fonts/`, lis
 
 ## Hasil render
 `png/` berisi pratinjau 10 slide (latar sementara). Render penuh: `python3 sumber/compose.py naskah-cerita-bapak-pajak-01.json png/` (hasil PNG tidak di-commit).
+
+## Pustaka latar
+`pustaka-latar/` berisi 10 latar garis Gemini (22 Des 2026) dengan nama adegan dan `INDEX.md` (objek jade, sisi kosong untuk tokoh, cocok untuk apa). Pakai ulang untuk carousel berikutnya.

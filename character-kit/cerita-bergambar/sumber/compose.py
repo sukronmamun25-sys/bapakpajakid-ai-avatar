@@ -96,6 +96,13 @@ def asisten(im, cx, bottom, h):
                         radius=int(bw * 0.45), fill=JADE)
 
 
+def panel(im, box, alpha=248):
+    """Panel ivory lembut di belakang teks kecil supaya tidak tertimpa garis latar."""
+    ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(ov).rounded_rectangle(box, radius=18, fill=(244, 241, 232, alpha))
+    im.alpha_composite(ov)
+
+
 def logo(d, x, y, s):
     k = s / 100
     P = lambda px, py: (x + px * k, y + py * k)
@@ -167,9 +174,14 @@ def slide(s, total, pal_name, out):
     lab = "ILUSTRASI · @bapakpajakid"
     lx = 56 if pos != "kiri" else W - 56 - F_LABEL.getlength(lab)
     if not cta:
+        lw = F_LABEL.getlength(lab)
+        panel(im, (lx - 14, H - 70, lx + lw + 14, H - 24))
+        d = ImageDraw.Draw(im)
         d.text((lx, H - 60), lab, font=F_LABEL, fill=INK)
 
     if cta:
+        panel(im, (36, H - 300, 470, H - 70))
+        d = ImageDraw.Draw(im)
         bx0, by0 = 56, H - 420
         label = "KOMEN AKADEMI"
         bw = F_CTA.getlength(label) + 80
