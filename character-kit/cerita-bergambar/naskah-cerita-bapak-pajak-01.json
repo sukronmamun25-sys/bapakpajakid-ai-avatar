@@ -1,0 +1,98 @@
+{
+ "id": "cerita-bapak-pajak-01",
+ "palet": "ivory",
+ "catatan": "FINAL naskah (Sukron setuju 22 Des 13.51 WIB). Slide 1 & 4 kata Sukron soal Coretax; slide 10 = auto-DM link Akademi. Klaim dicek 22 Des: PMK 168/2023 berlaku 1 Jan 2024 (jdih.kemenkeu.go.id), Coretax mulai 1 Jan 2025 (pajak.go.id). Menunggu 10 latar Gemini.",
+ "slide": [
+  {
+   "no": 1,
+   "ekspresi": "concerned",
+   "posisi": "kanan",
+   "gelembung": [
+    "Dua aturan baru bikin saya pusing belajar payroll lagi."
+   ]
+  },
+  {
+   "no": 2,
+   "ekspresi": "happy",
+   "posisi": "kiri",
+   "gelembung": [
+    "Sejak 2013 saya pegang payroll.",
+    "Rumus hafal, Excel rapi, slip keluar tepat waktu."
+   ]
+  },
+  {
+   "no": 3,
+   "ekspresi": "surprised",
+   "posisi": "kanan",
+   "asisten": "jauh",
+   "gelembung": [
+    "Januari 2024, potongan PPh 21 bulanan pindah ke TER.",
+    "Rumus yang saya hafal tidak dipakai lagi."
+   ]
+  },
+  {
+   "no": 4,
+   "ekspresi": "concerned",
+   "posisi": "tengah",
+   "gelembung": [
+    "Setahun kemudian, Coretax muncul.",
+    "Pusing lagi saya: mempelajari aturannya dan simulasi cara lapor pajak."
+   ]
+  },
+  {
+   "no": 5,
+   "ekspresi": "explaining",
+   "posisi": "kiri",
+   "gelembung": [
+    "HR tunggal. Admin payroll. Staf keuangan yang dititipi PPh 21. Owner yang menggaji karyawannya sendiri."
+   ]
+  },
+  {
+   "no": 6,
+   "ekspresi": "thinking",
+   "posisi": "kanan",
+   "gelembung": [
+    "Kalau karyawan bertanya soal slip gaji ke kamu, kamu juga kena.",
+    "Bulan ini ada yang tanya: gaji sama, kok PPh 21 Desember beda?"
+   ]
+  },
+  {
+   "no": 7,
+   "ekspresi": "listening",
+   "posisi": "tengah",
+   "gelembung": [
+    "Dulu saya belajar dari salah sendiri. Tidak ada yang ngajarin.",
+    "Saya tidak mau HR sekarang mengulang itu."
+   ]
+  },
+  {
+   "no": 8,
+   "ekspresi": "confident",
+   "posisi": "kiri",
+   "gelembung": [
+    "Aturan akan terus berubah.",
+    "Lebih ringan belajar sedikit tiap minggu, daripada panik sekali setahun."
+   ]
+  },
+  {
+   "no": 9,
+   "ekspresi": "explaining",
+   "posisi": "kanan",
+   "asisten": "teman",
+   "gelembung": [
+    "Saya bukan programmer. Tapi dengan AI, pertanyaan yang sering muncul saya ubah jadi alat hitung dan latihan.",
+    "AI membantu menghitung. Yang paham aturannya tetap kamu."
+   ]
+  },
+  {
+   "no": 10,
+   "ekspresi": "celebrating",
+   "posisi": "kanan",
+   "cta": true,
+   "gelembung": [
+    "Mulai hari ini: satu soal, lima menit.",
+    "Komen AKADEMI, saya kirim link Akademi-nya."
+   ]
+  }
+ ]
+}
