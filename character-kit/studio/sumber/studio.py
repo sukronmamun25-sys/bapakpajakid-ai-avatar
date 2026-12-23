@@ -390,8 +390,8 @@ def moodboard(n):
 
 # ---------- RENDER VIDEO
 def pastikan_sfx():
-    if not os.path.exists(os.path.join(STUDIO, 'aset/sfx/bed.wav')):
-        subprocess.run(['bash', os.path.join(STUDIO, 'sumber/sfx.sh'), os.path.join(STUDIO, 'aset/sfx')], check=True)
+    if not os.path.exists(os.path.join(folder('sfx'), 'bed.wav')):
+        subprocess.run(['bash', os.path.join(STUDIO, 'sumber/sfx.sh'), folder('sfx')], check=True)
         global KAT
         subprocess.run([sys.executable, os.path.join(STUDIO, 'sumber/katalog.py')], check=True); KAT = None
 def render(n):
@@ -421,7 +421,7 @@ def render(n):
 
 if __name__ == '__main__':
     if len(sys.argv) < 3: print(__doc__ or open(__file__).read().split('\nimport')[0]); sys.exit(1)
-    cmd, p = sys.argv[1], sys.argv[2]; n = muat(p)
+    cmd, p = sys.argv[1], sys.argv[2]; pastikan_sfx(); n = muat(p)
     hasil = cek(n); merah, kuning = tulis_cek(n, hasil)
     print(f"Cek: {len(merah)} merah, {len(kuning)} kuning -> hasil/{n['idKonten']}/laporan-cek.md")
     for h in merah + kuning: print('  ', h[0], 'adegan', h[1], ':', h[2])

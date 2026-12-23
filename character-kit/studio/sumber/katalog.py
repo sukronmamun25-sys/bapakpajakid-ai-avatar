@@ -2,7 +2,7 @@
 # lalu menulis aset.json + lembar-aset.png. Jalankan ulang setiap ada aset baru.
 # Pakai: python3 sumber/katalog.py
 import os, sys, json, glob, datetime
-HARI = lambda: (datetime.datetime.utcnow() + datetime.timedelta(hours=7)).date()  # WIB
+HARI = lambda: datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).date()  # WIB
 import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
