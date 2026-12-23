@@ -74,6 +74,17 @@ Aturan:
 
 Pemasangan: taruh di `public/models/bapak-pajak.glb`.
 
+### Status Meshy (23 Des 2026)
+Sukron sudah membuat model 3D full body di Meshy (pose A, sepatu putih); potongan rekaman layar di
+`reference/fullbody-2026-12-23/meshy-3d-turnaround.jpg`. File GLB belum masuk repo. Sebelum dipasang:
+cek paket Meshy saat model dibuat (aturan lisensi poin 1), lalu ekspor GLB, idealnya dengan rig dan animasi.
+
+## Set gambar full body (23 Des 2026)
+Rujukan full body bersepatu putih: `reference/fullbody-2026-12-23/character-fullbody-reference.png`.
+12 stiker full body (pose A + 11 ekspresi) di `character-kit/fullbody/` dan `public/character/fullbody/`.
+Dipakai di Reels dan output lain yang butuh karakter berdiri utuh. Cara membuat dan batasnya:
+`character-kit/fullbody/README.md`.
+
 ## Set gambar karakter (avatar versi gambar)
 
 Rujukan utama sejak 20 Des 2026: character sheet "The Hybrid Professional"
