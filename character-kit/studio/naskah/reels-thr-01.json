@@ -1,0 +1,326 @@
+{
+ "idKonten": "BP-DRAF-THR-REELS-01",
+ "judul": "THR Idulfitri 2027: 4 hal yang wajib HR tahu",
+ "format": "Reels cerita karakter (pemanasan kampanye Paket THR Aman 2027)",
+ "ini_apa": "Tenggat, karyawan baru, PPh 21, denda THR dalam 30 detik.",
+ "cta": "Cek link di bio",
+ "status": "DRAF: belum masuk Planner, VO belum direkam",
+ "klaim": [
+  {
+   "id": "K1",
+   "teks": "THR dibayar paling lambat 7 hari sebelum hari raya.",
+   "sumber": "Permenaker 6/2016 Ps 5(4); PP 36/2021 Ps 9(2) (spek THR R7)",
+   "status": "SESUAI"
+  },
+  {
+   "id": "K2",
+   "teks": "Idulfitri 1448 H 10 Maret 2027 menurut SKB 3 Menteri, jadi tenggat THR Rabu 3 Maret 2027 (bisa bergeser lewat sidang isbat).",
+   "sumber": "SKB 3 Menteri 2027 (spek THR R10)",
+   "status": "SESUAI"
+  },
+  {
+   "id": "K3",
+   "teks": "Masa kerja minimal 1 bulan sudah berhak; kurang dari 12 bulan dihitung masa kerja/12 x upah; berlaku PKWT dan PKWTT.",
+   "sumber": "Permenaker 6/2016 Ps 2, 3(1) (spek THR R1-R2, golden G02)",
+   "status": "SESUAI"
+  },
+  {
+   "id": "K4",
+   "teks": "THR digabung ke penghasilan bruto bulan dibayar lalu dikali TER bulanan, jadi PPh 21 bulan itu lebih besar.",
+   "sumber": "PMK 168/2023, Lampiran PP 58/2023 (spek THR R11)",
+   "status": "SESUAI"
+  },
+  {
+   "id": "K5",
+   "teks": "Telat bayar THR kena denda 5% dari total THR, dan kewajiban bayar tetap ada.",
+   "sumber": "PP 36/2021 Ps 62 (spek THR R9)",
+   "status": "SESUAI"
+  }
+ ],
+ "adegan": [
+  {
+   "durasi": 3.2,
+   "latar": "thr-lebaran-amplop",
+   "badan": "pose",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "pegang-hp"
+    ]
+   ],
+   "efek": [
+    [
+     "seru",
+     1.2
+    ]
+   ],
+   "judul": "THR Idulfitri 2027",
+   "sorot": "paling lambat 3 Maret.",
+   "sorot_di": 1.1,
+   "vo": "THR Idulfitri 2027 paling lambat dibayar 3 Maret.",
+   "sfx": [
+    [
+     "notif",
+     0.2
+    ],
+    [
+     "hit",
+     1.1
+    ]
+   ],
+   "kamera": "dorong"
+  },
+  {
+   "durasi": 4.8,
+   "latar": "ruang-rapat-satu-lawan-satu",
+   "badan": "fullbody",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "confused"
+    ]
+   ],
+   "aksi": [
+    [
+     "geleng",
+     1.6
+    ]
+   ],
+   "efek": [
+    [
+     "tanya",
+     1.0
+    ]
+   ],
+   "judul": "Pertanyaan yang pasti masuk:",
+   "gelembung": "Saya baru 6 bulan, dapat THR nggak, Pak?",
+   "gelembung_di": 0.4,
+   "vo": "Dan pertanyaan ini pasti masuk ke meja HR.",
+   "sfx": [
+    [
+     "pop",
+     0.4
+    ],
+    [
+     "pop",
+     1.0
+    ]
+   ],
+   "kamera": "diam"
+  },
+  {
+   "durasi": 5.0,
+   "latar": "polos",
+   "badan": "setengah",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "explaining"
+    ],
+    [
+     2.2,
+     "confident"
+    ]
+   ],
+   "aksi": [
+    [
+     "angguk",
+     2.3
+    ]
+   ],
+   "judul": "Masa kerja 1 bulan",
+   "sorot": "sudah berhak.",
+   "kartu": {
+    "label": "CONTOH · MASA KERJA 6 BULAN",
+    "baris": [
+     "6/12 x Rp6.000.000",
+     "= Rp3.000.000"
+    ],
+    "sorot": 1,
+    "di": 1.0
+   },
+   "vo": "Masa kerja sebulan sudah berhak. Enam bulan, dapat setengah upah.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "tick",
+     1.0
+    ],
+    [
+     "ding",
+     2.2
+    ]
+   ],
+   "kamera": "diam"
+  },
+  {
+   "durasi": 5.2,
+   "latar": "hari-gajian-slip",
+   "badan": "fullbody",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "surprised"
+    ],
+    [
+     2.4,
+     "explaining"
+    ]
+   ],
+   "efek": [
+    [
+     "kaget",
+     0.6
+    ]
+   ],
+   "judul": "PPh 21 bulan THR ikut naik.",
+   "gelembung": "Gaji plus THR kena TER bulan itu.",
+   "gelembung_di": 1.4,
+   "vo": "Bulan THR, PPh 21 naik karena gaji plus THR kena tarif TER.",
+   "sfx": [
+    [
+     "hit",
+     0.6
+    ],
+    [
+     "pop",
+     1.4
+    ]
+   ],
+   "kamera": "dorong"
+  },
+  {
+   "durasi": 3.8,
+   "latar": "meja-hr-malam-berantakan",
+   "badan": "fullbody",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "concerned"
+    ]
+   ],
+   "efek": [
+    [
+     "keringat",
+     0.8
+    ]
+   ],
+   "aksi": [
+    [
+     "angguk",
+     2.0
+    ]
+   ],
+   "judul": "Telat bayar THR?",
+   "sorot": "Denda 5%.",
+   "sorot_di": 0.6,
+   "vo": "Telat bayar? Ada denda lima persen dari total THR.",
+   "sfx": [
+    [
+     "turun",
+     0.6
+    ],
+    [
+     "pop",
+     0.8
+    ]
+   ],
+   "kamera": "dorong"
+  },
+  {
+   "durasi": 6.0,
+   "latar": "ruang-kerja-terang-laptop",
+   "badan": "pose",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "ngetik-laptop"
+    ]
+   ],
+   "efek": [
+    [
+     "centang",
+     3.0
+    ]
+   ],
+   "judul": "Paket THR Aman 2027",
+   "sorot": "hitung satu tim.",
+   "sorot_di": 0.6,
+   "kartu": {
+    "label": "ISI PAKET",
+    "baris": [
+     "Excel THR + PPh 21",
+     "Ringkasan atasan"
+    ],
+    "sorot": 0,
+    "di": 1.2
+   },
+   "vo": "Paket THR Aman 2027: THR dan PPh 21 satu tim, plus ringkasan atasan.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "tick",
+     1.2
+    ],
+    [
+     "ding",
+     3.0
+    ]
+   ],
+   "kamera": "diam"
+  },
+  {
+   "durasi": 4.4,
+   "latar": "rooftop-senja-santai",
+   "badan": "pose",
+   "posisi": "kanan",
+   "cta": true,
+   "cta_di": 0.9,
+   "ekspresi": [
+    [
+     0,
+     "jempol"
+    ],
+    [
+     1.8,
+     "presentasi"
+    ]
+   ],
+   "efek": [
+    [
+     "hati",
+     1.8
+    ]
+   ],
+   "judul": "THR beres sebelum 3 Maret.",
+   "vo": "Biar THR beres sebelum tiga Maret, cek link di bio.",
+   "sfx": [
+    [
+     "rise",
+     0.1
+    ],
+    [
+     "pop",
+     0.9
+    ],
+    [
+     "pop",
+     1.8
+    ]
+   ],
+   "kamera": "dorong"
+  }
+ ]
+}

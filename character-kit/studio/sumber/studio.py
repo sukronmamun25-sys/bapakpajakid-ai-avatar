@@ -112,14 +112,6 @@ def tata(a, t_lokal=None):
             ekor = (kx0 + 10, ky0 + (ky1 - ky0) * 0.55) if a['posisi'] != 'kiri' else (kx1 - 10, ky0 + (ky1 - ky0) * 0.55)
         bx = cl(bx, M, W - M - bw)
         L['gelembung'] = (bb, (bx, by, bx + bw, by + bh), ekor)
-    if 'kepala' in L:
-        kx0, ky0, kx1, ky1 = L['kepala']; s = (ky1 - ky0) * 0.95
-        sisi_luar = 'kiri' if a['posisi'] == 'kanan' else 'kanan'
-        if 'gelembung' in L:  # efek di sisi yang tidak dipakai gelembung
-            sisi_luar = 'kanan' if L['gelembung'][1][0] < kx0 else 'kiri'
-        ex = kx0 - s * 0.7 if sisi_luar == 'kiri' else kx1 - s * 0.3
-        ex = cl(ex, 8, W - 8 - s)
-        L['efek'] = (ex, ky0 - s * 0.55, ex + s, ky0 + s * 0.45)
     if a.get('kartu'):
         k = a['kartu']; fk = font('mono', 40); rows = k['baris']
         kw = max([d.textlength(r, font=fk) for r in rows] + [d.textlength(k.get('label', ''), font=font('mono', 26))]) + 80
@@ -128,6 +120,16 @@ def tata(a, t_lokal=None):
         ky = max(L['pita_bawah'] + 40, PITA + 60)
         if 'gelembung' in L and a['posisi'] != 'kiri': ky = max(ky, L['gelembung'][1][3] + 40)
         L['kartu'] = (kx, ky, kx + kw, ky + kh)
+    if 'kepala' in L:
+        kx0, ky0, kx1, ky1 = L['kepala']; s = (ky1 - ky0) * 0.95
+        sisi_luar = 'kiri' if a['posisi'] == 'kanan' else 'kanan'
+        lawan = [L['gelembung'][1]] if 'gelembung' in L else []
+        if 'kartu' in L: lawan.append(L['kartu'])
+        if lawan:  # efek di sisi yang tidak dipakai gelembung/kartu
+            sisi_luar = 'kanan' if any(b[0] < kx0 for b in lawan) else 'kiri'
+        ex = kx0 - s * 0.7 if sisi_luar == 'kiri' else kx1 - s * 0.3
+        ex = cl(ex, 8, W - 8 - s)
+        L['efek'] = (ex, ky0 - s * 0.55, ex + s, ky0 + s * 0.45)
     return L
 
 def tumpang(a, b):
@@ -161,6 +163,7 @@ def cek(n):
         # hukum durasi teks
         kw = jumlah_kata(a); perlu = max(1.2, 0.35 * kw + 0.6)
         if a['durasi'] < perlu: lapor('MERAH', no, f"Teks {kw} kata butuh minimal {perlu:.1f} dtk, adegan hanya {a['durasi']} dtk.")
+        if a.get('vo') and len(a['vo'].split()) / 2.3 > a['durasi'] + 0.3: lapor('KUNING', no, f"VO {len(a['vo'].split())} kata butuh sekitar {len(a['vo'].split())/2.3:.1f} dtk, adegan {a['durasi']} dtk; persingkat VO atau panjangkan adegan.")
         if not a['sfx']: lapor('KUNING', no, 'Adegan tanpa SFX; tambah minimal satu tag (mis. pop saat gelembung muncul).')
         # tata letak
         if not all(cari(a['badan'], e) for _, e in a['ekspresi']): continue
@@ -179,7 +182,9 @@ def cek(n):
             if tumpang(L['kartu'], L['kepala']): lapor('MERAH', no, 'Kartu angka menutupi wajah.')
             if L['kartu'][3] > AMAN_BAWAH: lapor('MERAH', no, 'Kartu angka masuk area bawah yang tertutup tombol.')
             if 'gelembung' in L and tumpang(L['kartu'], L['gelembung'][1]): lapor('MERAH', no, 'Kartu angka bertumpuk dengan gelembung.')
-            if not any('CONTOH' in str(a['kartu'].get(k, '')).upper() for k in ('label',)): lapor('MERAH', no, 'Kartu angka wajib berlabel CONTOH.')
+            if 'efek' in L and a['efek'] and tumpang(L['kartu'], L['efek']): lapor('KUNING', no, 'Efek kepala bertumpuk dengan kartu.')
+            ada_angka = any(('Rp' in r) or ('%' in r) or ('=' in r) for r in a['kartu']['baris'])
+            if ada_angka and 'CONTOH' not in str(a['kartu'].get('label', '')).upper(): lapor('MERAH', no, 'Kartu berisi angka wajib berlabel CONTOH.')
         if 'efek' in L and a['efek'] and (L['efek'][0] < 0 or L['efek'][2] > W): lapor('KUNING', no, 'Efek kepala terpotong tepi layar; geser posisi tokoh.')
         lt = cari('latar', a['latar']) if a['latar'] not in ('polos', 'malam') else None
         if lt and lt.get('ruang_kosong') and a['posisi'] not in lt['ruang_kosong'] and a['posisi'] != 'tengah':
@@ -228,6 +233,19 @@ def storyboard_md(n):
         L.append(f"| {a['no']} | {fmt(a['mulai'])}–{fmt(a['mulai']+a['durasi'])} | {a['latar']} | {a['badan']} · {a['posisi']} · {eks} | {ae} | {teks} | {a.get('vo','–')} | {sfx} | {a['kamera']} |")
     L += ['', 'Musik dasar: `bed` (sintetis milik sendiri) di -18 dB sepanjang video. Semua SFX dibuat `sumber/sfx.sh`, aman lisensi.']
     open(os.path.join(d, 'storyboard.md'), 'w').write('\n'.join(L) + '\n')
+
+# ---------- NASKAH VO (untuk direkam Sukron, skill bapak-pajak-vo-suara)
+def naskah_vo(n):
+    d = folder_hasil(n)
+    L = [f"# Naskah VO · {n['judul']}", '', f"ID konten: {n['idKonten']} · total {fmt(n['total'])} dtk · target tempo sekitar 2,3 kata/dtk", '',
+         'Cara rekam: HP 15-20 cm dari mulut, ruangan sunyi, satu file per baris (vo-01.m4a, vo-02.m4a, ...), jeda 1 detik sebelum dan sesudah.',
+         'Bicara santai berwibawa, seperti menjelaskan ke rekan HR. Boleh ganti kata supaya natural, angka dan tanggal jangan diubah.', '',
+         '| File | Detik | Kalimat | Kata | Muat? |', '|---|---|---|---|---|']
+    for a in n['adegan']:
+        if not a.get('vo'): continue
+        k = len(a['vo'].split()); muat = 'ya' if k / 2.3 <= a['durasi'] + 0.3 else f"padat ({k/2.3:.1f} dtk)"
+        L.append(f"| vo-{a['no']:02d}.m4a | {fmt(a['mulai'])}–{fmt(a['mulai']+a['durasi'])} | {a['vo']} | {k} | {muat} |")
+    open(os.path.join(d, 'naskah-vo.md'), 'w').write('\n'.join(L) + '\n')
 
 # ---------- RENDER SATU FRAME
 _bg = {}
@@ -426,7 +444,7 @@ if __name__ == '__main__':
     print(f"Cek: {len(merah)} merah, {len(kuning)} kuning -> hasil/{n['idKonten']}/laporan-cek.md")
     for h in merah + kuning: print('  ', h[0], 'adegan', h[1], ':', h[2])
     if cmd in ('storyboard', 'semua'):
-        storyboard_md(n); moodboard(n); print(f"Storyboard + moodboard -> hasil/{n['idKonten']}/")
+        storyboard_md(n); moodboard(n); naskah_vo(n); print(f"Storyboard + moodboard -> hasil/{n['idKonten']}/")
     if cmd in ('render', 'semua'):
         if merah and '--paksa' not in sys.argv: print('Render dibatalkan: masih ada kejanggalan merah. Perbaiki naskah atau pakai --paksa.'); sys.exit(2)
         print('Video ->', render(n))

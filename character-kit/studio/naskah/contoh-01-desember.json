@@ -56,7 +56,7 @@
    "judul": "Slip gaji Desember keluar.",
    "sorot": "Kok gede?",
    "sorot_di": 1.1,
-   "vo": "Slip gaji Desember keluar, dan potongannya kok gede?",
+   "vo": "Slip Desember keluar. Kok potongannya gede?",
    "sfx": [
     [
      "notif",
@@ -230,7 +230,7 @@
     "sorot": 2,
     "di": 0.9
    },
-   "vo": "Desember dihitung ulang setahun pakai tarif Pasal 17, lalu dikurangi potongan Januari sampai November.",
+   "vo": "Desember dihitung ulang setahun, dikurangi potongan Januari sampai November.",
    "sfx": [
     [
      "tick",
