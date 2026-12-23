@@ -1,0 +1,372 @@
+{
+ "idKonten": "BP-UJI-STUDIO-01",
+ "judul": "Kenapa potongan PPh 21 Desember lebih besar?",
+ "format": "Reels cerita karakter",
+ "ini_apa": "Cerita singkat: slip Desember beda, ini sebabnya.",
+ "cta": "Komen AKADEMI",
+ "status": "DRAF UJI mesin studio, belum masuk Planner",
+ "klaim": [
+  {
+   "id": "K1",
+   "teks": "Januari sampai November dipotong memakai tarif efektif bulanan (TER).",
+   "sumber": "PP 58/2023, PMK 168/2023",
+   "status": "SESUAI"
+  },
+  {
+   "id": "K2",
+   "teks": "Desember (masa pajak terakhir) dihitung ulang setahun dengan tarif Pasal 17, dikurangi potongan Januari sampai November.",
+   "sumber": "PMK 168/2023",
+   "status": "SESUAI"
+  },
+  {
+   "id": "K3",
+   "teks": "Contoh K/0 gaji Rp10.000.000 kena TER A 2%.",
+   "sumber": "Lampiran PP 58/2023",
+   "status": "SESUAI"
+  }
+ ],
+ "adegan": [
+  {
+   "durasi": 2.8,
+   "latar": "meja-hr-malam-berantakan",
+   "badan": "fullbody",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "neutral"
+    ],
+    [
+     1.2,
+     "surprised"
+    ]
+   ],
+   "aksi": [
+    [
+     "lompat",
+     1.2
+    ]
+   ],
+   "efek": [
+    [
+     "seru",
+     1.3
+    ]
+   ],
+   "judul": "Slip gaji Desember keluar.",
+   "sorot": "Kok gede?",
+   "sorot_di": 1.1,
+   "vo": "Slip gaji Desember keluar, dan potongannya kok gede?",
+   "sfx": [
+    [
+     "notif",
+     0.2
+    ],
+    [
+     "hit",
+     1.2
+    ]
+   ],
+   "kamera": "dorong"
+  },
+  {
+   "durasi": 4.0,
+   "latar": "papan-pengumuman-kantor-kaget",
+   "badan": "fullbody",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "confused"
+    ]
+   ],
+   "aksi": [
+    [
+     "geleng",
+     1.2
+    ]
+   ],
+   "efek": [
+    [
+     "tanya",
+     1.0
+    ]
+   ],
+   "judul": "Chat karyawan masuk.",
+   "gelembung": "PPh 21 saya kok dobel, Pak?",
+   "gelembung_di": 0.3,
+   "vo": "Chat karyawan langsung masuk.",
+   "sfx": [
+    [
+     "notif",
+     0.1
+    ],
+    [
+     "pop",
+     0.35
+    ],
+    [
+     "pop",
+     1.0
+    ]
+   ],
+   "kamera": "diam"
+  },
+  {
+   "durasi": 3.0,
+   "latar": "meja-belajar-aturan-formulir",
+   "badan": "fullbody",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "thinking"
+    ],
+    [
+     1.5,
+     "confident"
+    ]
+   ],
+   "aksi": [
+    [
+     "angguk",
+     1.7
+    ]
+   ],
+   "efek": [
+    [
+     "lampu",
+     1.5
+    ]
+   ],
+   "judul": "Tenang, ini bukan",
+   "sorot": "salah hitung.",
+   "sorot_di": 1.5,
+   "vo": "Tenang, ini bukan salah hitung.",
+   "sfx": [
+    [
+     "ding",
+     1.5
+    ]
+   ],
+   "kamera": "dorong"
+  },
+  {
+   "durasi": 4.8,
+   "latar": "polos",
+   "badan": "setengah",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "explaining"
+    ]
+   ],
+   "aksi": [
+    [
+     "angguk",
+     1.0
+    ]
+   ],
+   "judul": "Januari sampai November",
+   "sorot": "pakai tarif TER.",
+   "kartu": {
+    "label": "CONTOH · K/0 · TER A",
+    "baris": [
+     "Gaji Rp10.000.000",
+     "x 2%",
+     "= Rp200.000/bln"
+    ],
+    "sorot": 2,
+    "di": 0.9
+   },
+   "vo": "Januari sampai November, potongannya pakai tarif TER bulanan.",
+   "sfx": [
+    [
+     "whoosh",
+     0.0
+    ],
+    [
+     "tick",
+     0.9
+    ],
+    [
+     "tick",
+     1.4
+    ]
+   ],
+   "kamera": "diam"
+  },
+  {
+   "durasi": 5.2,
+   "latar": "polos",
+   "badan": "setengah",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "explaining"
+    ],
+    [
+     2.0,
+     "confident"
+    ]
+   ],
+   "aksi": [
+    [
+     "angguk",
+     2.1
+    ]
+   ],
+   "judul": "Desember dihitung ulang",
+   "sorot": "setahun penuh.",
+   "kartu": {
+    "label": "CONTOH · DESEMBER",
+    "baris": [
+     "Pajak setahun",
+     "- potongan Jan-Nov",
+     "= potongan Des"
+    ],
+    "sorot": 2,
+    "di": 0.9
+   },
+   "vo": "Desember dihitung ulang setahun pakai tarif Pasal 17, lalu dikurangi potongan Januari sampai November.",
+   "sfx": [
+    [
+     "tick",
+     0.9
+    ],
+    [
+     "ding",
+     2.0
+    ]
+   ],
+   "kamera": "diam"
+  },
+  {
+   "durasi": 3.4,
+   "latar": "ruang-kerja-terang-laptop",
+   "badan": "fullbody",
+   "posisi": "kanan",
+   "ekspresi": [
+    [
+     0,
+     "happy"
+    ]
+   ],
+   "aksi": [
+    [
+     "angguk",
+     1.5
+    ]
+   ],
+   "efek": [
+    [
+     "centang",
+     1.4
+    ]
+   ],
+   "judul": "Itu selisih setahun,",
+   "gelembung": "Bukan potongan dobel.",
+   "gelembung_di": 0.6,
+   "vo": "Jadi itu selisih setahun, bukan potongan dobel.",
+   "sfx": [
+    [
+     "pop",
+     0.6
+    ],
+    [
+     "ding",
+     1.4
+    ]
+   ],
+   "kamera": "geser"
+  },
+  {
+   "durasi": 3.0,
+   "latar": "malam",
+   "badan": "fullbody",
+   "posisi": "tengah",
+   "ekspresi": [
+    [
+     0,
+     "celebrating"
+    ]
+   ],
+   "aksi": [
+    [
+     "lompat",
+     0.6
+    ]
+   ],
+   "efek": [
+    [
+     "bintang",
+     0.7
+    ]
+   ],
+   "judul": "Simpan dulu,",
+   "sorot": "jawab chat lebih cepat.",
+   "sorot_di": 0.4,
+   "vo": "Simpan, biar chat berikutnya cepat dijawab.",
+   "sfx": [
+    [
+     "boing",
+     0.6
+    ],
+    [
+     "pop",
+     1.2
+    ]
+   ],
+   "kamera": "diam"
+  },
+  {
+   "durasi": 3.6,
+   "latar": "rooftop-senja-santai",
+   "badan": "fullbody",
+   "posisi": "kanan",
+   "cta": true,
+   "cta_di": 0.8,
+   "ekspresi": [
+    [
+     0,
+     "greeting"
+    ],
+    [
+     1.6,
+     "happy"
+    ]
+   ],
+   "aksi": [
+    [
+     "angguk",
+     1.7
+    ]
+   ],
+   "efek": [
+    [
+     "hati",
+     1.6
+    ]
+   ],
+   "judul": "Mau hitungan lengkapnya?",
+   "vo": "Mau hitungan lengkapnya? Komen AKADEMI.",
+   "sfx": [
+    [
+     "rise",
+     0.1
+    ],
+    [
+     "pop",
+     0.8
+    ],
+    [
+     "pop",
+     1.6
+    ]
+   ],
+   "kamera": "dorong"
+  }
+ ]
+}

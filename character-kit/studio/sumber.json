@@ -1,0 +1,11 @@
+{
+  "_catatan": "Folder sumber aset. Tiap kategori boleh punya beberapa calon folder; yang pertama ada yang dipakai. Jalur relatif ke folder studio.",
+  "setengah": ["../cerita-bergambar/stiker", "../../templates/cerita-bergambar/stiker"],
+  "fullbody": ["../fullbody/png", "../../templates/cerita-bergambar/stiker-fullbody"],
+  "latar": ["../cerita-bergambar/pustaka-latar", "../../templates/cerita-bergambar/pustaka-latar"],
+  "fonts": ["../cerita-bergambar/fonts", "../../templates/cerita-bergambar/fonts"],
+  "efek": ["aset/efek"],
+  "sfx": ["aset/sfx"],
+  "pose": ["aset/pose"],
+  "properti": ["aset/properti"]
+}

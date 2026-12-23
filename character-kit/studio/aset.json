@@ -1,0 +1,556 @@
+{
+ "diperbarui": "2026-12-24",
+ "catatan": "Dibuat otomatis oleh sumber/katalog.py. Jangan diedit tangan.",
+ "setengah": [
+  {
+   "id": "setengah:celebrating",
+   "nama": "celebrating",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_celebrating.png",
+   "ukuran": [
+    744,
+    963
+   ],
+   "kepala": {
+    "x": 0.5013,
+    "atas": 0.0042,
+    "leher": 0.2596,
+    "lebar": 0.3333
+   }
+  },
+  {
+   "id": "setengah:concerned",
+   "nama": "concerned",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_concerned.png",
+   "ukuran": [
+    536,
+    957
+   ],
+   "kepala": {
+    "x": 0.4897,
+    "atas": 0.0042,
+    "leher": 0.162,
+    "lebar": 0.4907
+   }
+  },
+  {
+   "id": "setengah:confident",
+   "nama": "confident",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_confident.png",
+   "ukuran": [
+    555,
+    966
+   ],
+   "kepala": {
+    "x": 0.4991,
+    "atas": 0.0041,
+    "leher": 0.2402,
+    "lebar": 0.4108
+   }
+  },
+  {
+   "id": "setengah:confused",
+   "nama": "confused",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_confused.png",
+   "ukuran": [
+    639,
+    947
+   ],
+   "kepala": {
+    "x": 0.471,
+    "atas": 0.0042,
+    "leher": 0.1415,
+    "lebar": 0.507
+   }
+  },
+  {
+   "id": "setengah:explaining",
+   "nama": "explaining",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_explaining.png",
+   "ukuran": [
+    566,
+    968
+   ],
+   "kepala": {
+    "x": 0.492,
+    "atas": 0.0041,
+    "leher": 0.2583,
+    "lebar": 0.4223
+   }
+  },
+  {
+   "id": "setengah:greeting",
+   "nama": "greeting",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_greeting.png",
+   "ukuran": [
+    681,
+    970
+   ],
+   "kepala": {
+    "x": 0.5874,
+    "atas": 0.0041,
+    "leher": 0.2454,
+    "lebar": 0.3524
+   }
+  },
+  {
+   "id": "setengah:happy",
+   "nama": "happy",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_happy.png",
+   "ukuran": [
+    528,
+    953
+   ],
+   "kepala": {
+    "x": 0.4981,
+    "atas": 0.0042,
+    "leher": 0.2455,
+    "lebar": 0.447
+   }
+  },
+  {
+   "id": "setengah:listening",
+   "nama": "listening",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_listening.png",
+   "ukuran": [
+    538,
+    978
+   ],
+   "kepala": {
+    "x": 0.4442,
+    "atas": 0.0041,
+    "leher": 0.2597,
+    "lebar": 0.4833
+   }
+  },
+  {
+   "id": "setengah:neutral",
+   "nama": "neutral",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_neutral.png",
+   "ukuran": [
+    542,
+    953
+   ],
+   "kepala": {
+    "x": 0.4991,
+    "atas": 0.0042,
+    "leher": 0.2445,
+    "lebar": 0.4225
+   }
+  },
+  {
+   "id": "setengah:surprised",
+   "nama": "surprised",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_surprised.png",
+   "ukuran": [
+    615,
+    962
+   ],
+   "kepala": {
+    "x": 0.4967,
+    "atas": 0.0042,
+    "leher": 0.2578,
+    "lebar": 0.4146
+   }
+  },
+  {
+   "id": "setengah:thinking",
+   "nama": "thinking",
+   "file": "../cerita-bergambar/stiker/bapak-pajak_thinking.png",
+   "ukuran": [
+    543,
+    969
+   ],
+   "kepala": {
+    "x": 0.4273,
+    "atas": 0.0041,
+    "leher": 0.259,
+    "lebar": 0.4825
+   }
+  }
+ ],
+ "fullbody": [
+  {
+   "id": "fullbody:apose",
+   "nama": "apose",
+   "file": "../fullbody/png/bapak-pajak_fullbody_apose.png",
+   "ukuran": [
+    746,
+    1495
+   ],
+   "kepala": {
+    "x": 0.5074,
+    "atas": 0.0027,
+    "leher": 0.1686,
+    "lebar": 0.3338
+   }
+  },
+  {
+   "id": "fullbody:celebrating",
+   "nama": "celebrating",
+   "file": "../fullbody/png/bapak-pajak_fullbody_celebrating.png",
+   "ukuran": [
+    744,
+    1616
+   ],
+   "kepala": {
+    "x": 0.4987,
+    "atas": 0.0025,
+    "leher": 0.1751,
+    "lebar": 0.3817
+   }
+  },
+  {
+   "id": "fullbody:concerned",
+   "nama": "concerned",
+   "file": "../fullbody/png/bapak-pajak_fullbody_concerned.png",
+   "ukuran": [
+    571,
+    1610
+   ],
+   "kepala": {
+    "x": 0.458,
+    "atas": 0.0025,
+    "leher": 0.1975,
+    "lebar": 0.5306
+   }
+  },
+  {
+   "id": "fullbody:confident",
+   "nama": "confident",
+   "file": "../fullbody/png/bapak-pajak_fullbody_confident.png",
+   "ukuran": [
+    562,
+    1619
+   ],
+   "kepala": {
+    "x": 0.5027,
+    "atas": 0.0025,
+    "leher": 0.1692,
+    "lebar": 0.468
+   }
+  },
+  {
+   "id": "fullbody:confused",
+   "nama": "confused",
+   "file": "../fullbody/png/bapak-pajak_fullbody_confused.png",
+   "ukuran": [
+    657,
+    1600
+   ],
+   "kepala": {
+    "x": 0.4559,
+    "atas": 0.0025,
+    "leher": 0.1519,
+    "lebar": 0.5525
+   }
+  },
+  {
+   "id": "fullbody:explaining",
+   "nama": "explaining",
+   "file": "../fullbody/png/bapak-pajak_fullbody_explaining.png",
+   "ukuran": [
+    569,
+    1621
+   ],
+   "kepala": {
+    "x": 0.4947,
+    "atas": 0.0025,
+    "leher": 0.1733,
+    "lebar": 0.4692
+   }
+  },
+  {
+   "id": "fullbody:greeting",
+   "nama": "greeting",
+   "file": "../fullbody/png/bapak-pajak_fullbody_greeting.png",
+   "ukuran": [
+    681,
+    1623
+   ],
+   "kepala": {
+    "x": 0.5859,
+    "atas": 0.0025,
+    "leher": 0.1787,
+    "lebar": 0.4053
+   }
+  },
+  {
+   "id": "fullbody:happy",
+   "nama": "happy",
+   "file": "../fullbody/png/bapak-pajak_fullbody_happy.png",
+   "ukuran": [
+    552,
+    1606
+   ],
+   "kepala": {
+    "x": 0.5136,
+    "atas": 0.0025,
+    "leher": 0.1781,
+    "lebar": 0.4909
+   }
+  },
+  {
+   "id": "fullbody:listening",
+   "nama": "listening",
+   "file": "../fullbody/png/bapak-pajak_fullbody_listening.png",
+   "ukuran": [
+    564,
+    1631
+   ],
+   "kepala": {
+    "x": 0.4255,
+    "atas": 0.0025,
+    "leher": 0.1845,
+    "lebar": 0.5
+   }
+  },
+  {
+   "id": "fullbody:neutral",
+   "nama": "neutral",
+   "file": "../fullbody/png/bapak-pajak_fullbody_neutral.png",
+   "ukuran": [
+    556,
+    1606
+   ],
+   "kepala": {
+    "x": 0.5117,
+    "atas": 0.0025,
+    "leher": 0.1731,
+    "lebar": 0.473
+   }
+  },
+  {
+   "id": "fullbody:surprised",
+   "nama": "surprised",
+   "file": "../fullbody/png/bapak-pajak_fullbody_surprised.png",
+   "ukuran": [
+    615,
+    1615
+   ],
+   "kepala": {
+    "x": 0.4967,
+    "atas": 0.0025,
+    "leher": 0.1882,
+    "lebar": 0.4797
+   }
+  },
+  {
+   "id": "fullbody:thinking",
+   "nama": "thinking",
+   "file": "../fullbody/png/bapak-pajak_fullbody_thinking.png",
+   "ukuran": [
+    552,
+    1622
+   ],
+   "kepala": {
+    "x": 0.4221,
+    "atas": 0.0025,
+    "leher": 0.1868,
+    "lebar": 0.5181
+   }
+  }
+ ],
+ "pose": [],
+ "efek": [
+  {
+   "id": "efek:bintang",
+   "nama": "bintang",
+   "file": "aset/efek/bintang.png"
+  },
+  {
+   "id": "efek:centang",
+   "nama": "centang",
+   "file": "aset/efek/centang.png"
+  },
+  {
+   "id": "efek:hati",
+   "nama": "hati",
+   "file": "aset/efek/hati.png"
+  },
+  {
+   "id": "efek:kaget",
+   "nama": "kaget",
+   "file": "aset/efek/kaget.png"
+  },
+  {
+   "id": "efek:keringat",
+   "nama": "keringat",
+   "file": "aset/efek/keringat.png"
+  },
+  {
+   "id": "efek:kesal",
+   "nama": "kesal",
+   "file": "aset/efek/kesal.png"
+  },
+  {
+   "id": "efek:lampu",
+   "nama": "lampu",
+   "file": "aset/efek/lampu.png"
+  },
+  {
+   "id": "efek:musik",
+   "nama": "musik",
+   "file": "aset/efek/musik.png"
+  },
+  {
+   "id": "efek:pusing",
+   "nama": "pusing",
+   "file": "aset/efek/pusing.png"
+  },
+  {
+   "id": "efek:seru",
+   "nama": "seru",
+   "file": "aset/efek/seru.png"
+  },
+  {
+   "id": "efek:tanya",
+   "nama": "tanya",
+   "file": "aset/efek/tanya.png"
+  },
+  {
+   "id": "efek:zzz",
+   "nama": "zzz",
+   "file": "aset/efek/zzz.png"
+  }
+ ],
+ "properti": [],
+ "latar": [
+  {
+   "id": "latar:gedung-4-peran-hr-payroll-finance-owner",
+   "nama": "gedung-4-peran-hr-payroll-finance-owner",
+   "file": "../cerita-bergambar/pustaka-latar/gedung-4-peran-hr-payroll-finance-owner.png",
+   "adegan": "Gedung terbelah 4 ruang: HR, admin payroll, staf keuangan, pemilik toko",
+   "ruang_kosong": "kiri",
+   "cocok": "\"Bukan cuma saya\", daftar peran pembaca"
+  },
+  {
+   "id": "latar:kamar-malam-buku-catatan",
+   "nama": "kamar-malam-buku-catatan",
+   "file": "../cerita-bergambar/pustaka-latar/kamar-malam-buku-catatan.png",
+   "adegan": "Kamar sepi malam, lampu meja, buku catatan terbuka",
+   "ruang_kosong": "tengah atau kanan",
+   "cocok": "Kilas balik, belajar sendiri, refleksi"
+  },
+  {
+   "id": "latar:meja-belajar-aturan-formulir",
+   "nama": "meja-belajar-aturan-formulir",
+   "file": "../cerita-bergambar/pustaka-latar/meja-belajar-aturan-formulir.png",
+   "adegan": "Meja penuh buku aturan, laptop berisi formulir, papan tulis panah dan tanda tanya",
+   "ruang_kosong": "kanan",
+   "cocok": "Pusing belajar aturan, Coretax, simulasi lapor"
+  },
+  {
+   "id": "latar:meja-hr-malam-berantakan",
+   "nama": "meja-hr-malam-berantakan",
+   "file": "../cerita-bergambar/pustaka-latar/meja-hr-malam-berantakan.png",
+   "adegan": "Meja HR malam, berkas menumpuk, jam dinding, kertas remuk",
+   "ruang_kosong": "kanan",
+   "cocok": "Cover masalah, lembur, tutup buku"
+  },
+  {
+   "id": "latar:meja-kantor-pagi-rapi",
+   "nama": "meja-kantor-pagi-rapi",
+   "file": "../cerita-bergambar/pustaka-latar/meja-kantor-pagi-rapi.png",
+   "adegan": "Meja kerja rapi siang, kalender dinding, jendela terang",
+   "ruang_kosong": "kiri",
+   "cocok": "Masa tenang, rutinitas, \"dulu semua aman\""
+  },
+  {
+   "id": "latar:papan-pengumuman-kantor-kaget",
+   "nama": "papan-pengumuman-kantor-kaget",
+   "file": "../cerita-bergambar/pustaka-latar/papan-pengumuman-kantor-kaget.png",
+   "adegan": "Papan pengumuman dengan dokumen baru, karyawan kaget",
+   "ruang_kosong": "kanan",
+   "cocok": "Aturan baru, pengumuman, perubahan"
+  },
+  {
+   "id": "latar:persimpangan-jalan-dua-arah",
+   "nama": "persimpangan-jalan-dua-arah",
+   "file": "../cerita-bergambar/pustaka-latar/persimpangan-jalan-dua-arah.png",
+   "adegan": "Persimpangan: kiri awan badai di tumpukan kertas, kanan meja cerah",
+   "ruang_kosong": "kiri",
+   "cocok": "Pilihan, pivot, cara lama vs cara baru"
+  },
+  {
+   "id": "latar:rooftop-senja-santai",
+   "nama": "rooftop-senja-santai",
+   "file": "../cerita-bergambar/pustaka-latar/rooftop-senja-santai.png",
+   "adegan": "Atap senja, lampu gantung, dua bean bag, dua cangkir teh",
+   "ruang_kosong": "kanan (kiri bawah untuk cta)",
+   "cocok": "Penutup, ajakan, merayakan"
+  },
+  {
+   "id": "latar:ruang-kerja-terang-laptop",
+   "nama": "ruang-kerja-terang-laptop",
+   "file": "../cerita-bergambar/pustaka-latar/ruang-kerja-terang-laptop.png",
+   "adegan": "Ruang kerja terang, laptop, kalkulator, tanaman",
+   "ruang_kosong": "kanan",
+   "cocok": "Solusi, alat hitung, kerja dengan AI"
+  },
+  {
+   "id": "latar:ruang-sosialisasi-tangan-terangkat",
+   "nama": "ruang-sosialisasi-tangan-terangkat",
+   "file": "../cerita-bergambar/pustaka-latar/ruang-sosialisasi-tangan-terangkat.png",
+   "adegan": "Ruang pelatihan dari belakang, satu tangan memegang kertas",
+   "ruang_kosong": "kanan",
+   "cocok": "Pertanyaan peserta sosialisasi, Q&A"
+  }
+ ],
+ "sfx": [
+  {
+   "id": "sfx:bed",
+   "nama": "bed",
+   "file": "aset/sfx/bed.wav"
+  },
+  {
+   "id": "sfx:boing",
+   "nama": "boing",
+   "file": "aset/sfx/boing.wav"
+  },
+  {
+   "id": "sfx:ding",
+   "nama": "ding",
+   "file": "aset/sfx/ding.wav"
+  },
+  {
+   "id": "sfx:hit",
+   "nama": "hit",
+   "file": "aset/sfx/hit.wav"
+  },
+  {
+   "id": "sfx:ketik",
+   "nama": "ketik",
+   "file": "aset/sfx/ketik.wav"
+  },
+  {
+   "id": "sfx:notif",
+   "nama": "notif",
+   "file": "aset/sfx/notif.wav"
+  },
+  {
+   "id": "sfx:pop",
+   "nama": "pop",
+   "file": "aset/sfx/pop.wav"
+  },
+  {
+   "id": "sfx:rise",
+   "nama": "rise",
+   "file": "aset/sfx/rise.wav"
+  },
+  {
+   "id": "sfx:tick",
+   "nama": "tick",
+   "file": "aset/sfx/tick.wav"
+  },
+  {
+   "id": "sfx:turun",
+   "nama": "turun",
+   "file": "aset/sfx/turun.wav"
+  },
+  {
+   "id": "sfx:whoosh",
+   "nama": "whoosh",
+   "file": "aset/sfx/whoosh.wav"
+  }
+ ]
+}
