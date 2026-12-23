@@ -24,7 +24,7 @@ Jalankan ulang setiap ada aset baru. Semua format (Reels, carousel, cerita berga
 |---|---|---|
 | setengah | 11 ekspresi setengah badan | `../cerita-bergambar/stiker` |
 | fullbody | 12 full body sepatu putih (pose A + 11 ekspresi) | `../fullbody/png` |
-| pose | kosong, 10 pose aksi menunggu Gemini | `aset/pose` lewat `sumber/impor-pose.py` |
+| pose | 10 pose aksi (24 Des): menunjuk, presentasi, ngetik-laptop, pegang-hp, pegang-dokumen, duduk, jalan, jempol, tepuk-jidat, tunjuk-kamera | `aset/pose` lewat `sumber/impor-pose.py`; asli di `reference/pose-2026-12-24` |
 | efek | 12 efek kepala: tanya, seru, keringat, bintang, lampu, kaget, pusing, centang, musik, zzz, hati, kesal | `sumber/efek.py` (kode) |
 | latar | 10 latar garis Gemini | `../cerita-bergambar/pustaka-latar` (+ INDEX.md: ruang kosong) |
 | sfx | tick, pop, hit, whoosh, rise, ding, boing, turun, ketik, notif + bed | `sumber/sfx.sh` (sintetis, aman lisensi; dibuat ulang otomatis, tidak disimpan di git) |
@@ -69,3 +69,7 @@ Cek mesin tidak menggantikan mata: tempo, rasa, dan kebenaran isi tetap lewat pa
 - Claude tidak bisa membuat gambar karakter baru sendiri secara gratis; pose baru dibuat Sukron di Gemini dari character sheet.
 - Gerak tubuh = pegas, napas, angguk, lompat, geleng pada gambar utuh. Tidak ada lengan berengsel (boneka 2D ditolak 23 Des).
 - Bayangan lantai dari Gemini kadang tersisa sedikit di sela kaki; minta latar abu rata tanpa bayangan.
+
+## Badge salah tulis dari Gemini
+Gemini kadang menulis badge "Bepak Pajck". Sebelum impor: `python3 sumber/perbaiki-badge.py <gambar-salah> <gambar-badge-benar> <keluaran>`
+lalu impor hasilnya. 24 Des: badge jempol, menunjuk, tunjuk-kamera diganti dari pose pegang-hp (asli tetap di `reference/pose-2026-12-24`).

@@ -72,12 +72,12 @@
   {
    "durasi": 4.0,
    "latar": "papan-pengumuman-kantor-kaget",
-   "badan": "fullbody",
+   "badan": "pose",
    "posisi": "kanan",
    "ekspresi": [
     [
      0,
-     "confused"
+     "pegang-hp"
     ]
    ],
    "aksi": [
@@ -246,12 +246,16 @@
   {
    "durasi": 3.4,
    "latar": "ruang-kerja-terang-laptop",
-   "badan": "fullbody",
+   "badan": "pose",
    "posisi": "kanan",
    "ekspresi": [
     [
      0,
-     "happy"
+     "presentasi"
+    ],
+    [
+     1.4,
+     "jempol"
     ]
    ],
    "aksi": [
@@ -324,18 +328,18 @@
   {
    "durasi": 3.6,
    "latar": "rooftop-senja-santai",
-   "badan": "fullbody",
+   "badan": "pose",
    "posisi": "kanan",
    "cta": true,
    "cta_di": 0.8,
    "ekspresi": [
     [
      0,
-     "greeting"
+     "tunjuk-kamera"
     ],
     [
      1.6,
-     "happy"
+     "presentasi"
     ]
    ],
    "aksi": [

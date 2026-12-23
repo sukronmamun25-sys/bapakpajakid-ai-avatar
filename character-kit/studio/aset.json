@@ -350,7 +350,158 @@
    }
   }
  ],
- "pose": [],
+ "pose": [
+  {
+   "id": "pose:duduk",
+   "nama": "duduk",
+   "file": "aset/pose/bapak-pajak_pose_duduk.png",
+   "ukuran": [
+    550,
+    1124
+   ],
+   "kepala": {
+    "x": 0.5245,
+    "atas": 0.0036,
+    "leher": 0.2011,
+    "lebar": 0.4091
+   }
+  },
+  {
+   "id": "pose:jalan",
+   "nama": "jalan",
+   "file": "aset/pose/bapak-pajak_pose_jalan.png",
+   "ukuran": [
+    495,
+    1152
+   ],
+   "kepala": {
+    "x": 0.5333,
+    "atas": 0.0026,
+    "leher": 0.1667,
+    "lebar": 0.3919
+   }
+  },
+  {
+   "id": "pose:jempol",
+   "nama": "jempol",
+   "file": "aset/pose/bapak-pajak_pose_jempol.png",
+   "ukuran": [
+    442,
+    1134
+   ],
+   "kepala": {
+    "x": 0.5215,
+    "atas": 0.0,
+    "leher": 0.1684,
+    "lebar": 0.4457
+   }
+  },
+  {
+   "id": "pose:menunjuk",
+   "nama": "menunjuk",
+   "file": "aset/pose/bapak-pajak_pose_menunjuk.png",
+   "ukuran": [
+    539,
+    1132
+   ],
+   "kepala": {
+    "x": 0.6067,
+    "atas": 0.0,
+    "leher": 0.1696,
+    "lebar": 0.3673
+   }
+  },
+  {
+   "id": "pose:ngetik-laptop",
+   "nama": "ngetik-laptop",
+   "file": "aset/pose/bapak-pajak_pose_ngetik-laptop.png",
+   "ukuran": [
+    489,
+    1152
+   ],
+   "kepala": {
+    "x": 0.6278,
+    "atas": 0.0026,
+    "leher": 0.1701,
+    "lebar": 0.3967
+   }
+  },
+  {
+   "id": "pose:pegang-dokumen",
+   "nama": "pegang-dokumen",
+   "file": "aset/pose/bapak-pajak_pose_pegang-dokumen.png",
+   "ukuran": [
+    479,
+    1152
+   ],
+   "kepala": {
+    "x": 0.5783,
+    "atas": 0.0035,
+    "leher": 0.1658,
+    "lebar": 0.4092
+   }
+  },
+  {
+   "id": "pose:pegang-hp",
+   "nama": "pegang-hp",
+   "file": "aset/pose/bapak-pajak_pose_pegang-hp.png",
+   "ukuran": [
+    374,
+    1152
+   ],
+   "kepala": {
+    "x": 0.512,
+    "atas": 0.0026,
+    "leher": 0.1684,
+    "lebar": 0.516
+   }
+  },
+  {
+   "id": "pose:presentasi",
+   "nama": "presentasi",
+   "file": "aset/pose/bapak-pajak_pose_presentasi.png",
+   "ukuran": [
+    527,
+    1152
+   ],
+   "kepala": {
+    "x": 0.6537,
+    "atas": 0.0017,
+    "leher": 0.1684,
+    "lebar": 0.3738
+   }
+  },
+  {
+   "id": "pose:tepuk-jidat",
+   "nama": "tepuk-jidat",
+   "file": "aset/pose/bapak-pajak_pose_tepuk-jidat.png",
+   "ukuran": [
+    438,
+    1149
+   ],
+   "kepala": {
+    "x": 0.4886,
+    "atas": 0.0035,
+    "leher": 0.1384,
+    "lebar": 0.4932
+   }
+  },
+  {
+   "id": "pose:tunjuk-kamera",
+   "nama": "tunjuk-kamera",
+   "file": "aset/pose/bapak-pajak_pose_tunjuk-kamera.png",
+   "ukuran": [
+    426,
+    1135
+   ],
+   "kepala": {
+    "x": 0.5047,
+    "atas": 0.0,
+    "leher": 0.1709,
+    "lebar": 0.4648
+   }
+  }
+ ],
  "efek": [
   {
    "id": "efek:bintang",
