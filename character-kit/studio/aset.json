@@ -575,6 +575,22 @@
    "cocok": "\"Bukan cuma saya\", daftar peran pembaca"
   },
   {
+   "id": "latar:gudang-seller-online",
+   "nama": "gudang-seller-online",
+   "file": "../cerita-bergambar/pustaka-latar/gudang-seller-online.png",
+   "adegan": "Gudang rumahan seller online: rak baju, kardus, meja packing, laptop daftar pesanan",
+   "ruang_kosong": "kanan",
+   "cocok": "SmartBook, seller Shopee, stok dan HPP"
+  },
+  {
+   "id": "latar:hari-gajian-slip",
+   "nama": "hari-gajian-slip",
+   "file": "../cerita-bergambar/pustaka-latar/hari-gajian-slip.png",
+   "adegan": "Meja kantor hari gajian: amplop terbuka berisi slip, HP dengan notifikasi, kalkulator, kopi",
+   "ruang_kosong": "kanan",
+   "cocok": "Slip gaji, potongan, PPh 21 bulanan"
+  },
+  {
    "id": "latar:kamar-malam-buku-catatan",
    "nama": "kamar-malam-buku-catatan",
    "file": "../cerita-bergambar/pustaka-latar/kamar-malam-buku-catatan.png",
@@ -605,6 +621,14 @@
    "adegan": "Meja kerja rapi siang, kalender dinding, jendela terang",
    "ruang_kosong": "kiri",
    "cocok": "Masa tenang, rutinitas, \"dulu semua aman\""
+  },
+  {
+   "id": "latar:meja-pendaftaran-klinik",
+   "nama": "meja-pendaftaran-klinik",
+   "file": "../cerita-bergambar/pustaka-latar/meja-pendaftaran-klinik.png",
+   "adegan": "Meja pendaftaran klinik: mesin antrean, kursi tunggu, petugas di balik kaca, jam dinding",
+   "ruang_kosong": "kiri",
+   "cocok": "BPJS Kesehatan, klaim, iuran"
   },
   {
    "id": "latar:papan-pengumuman-kantor-kaget",
@@ -639,12 +663,28 @@
    "cocok": "Solusi, alat hitung, kerja dengan AI"
   },
   {
+   "id": "latar:ruang-rapat-satu-lawan-satu",
+   "nama": "ruang-rapat-satu-lawan-satu",
+   "file": "../cerita-bergambar/pustaka-latar/ruang-rapat-satu-lawan-satu.png",
+   "adegan": "Ruang rapat kecil: satu karyawan duduk di kiri, kursi kosong di kanan, map di meja, jendela bertirai",
+   "ruang_kosong": "kanan",
+   "cocok": "Bicara dengan karyawan, BPJS, PHK, kasus sensitif"
+  },
+  {
    "id": "latar:ruang-sosialisasi-tangan-terangkat",
    "nama": "ruang-sosialisasi-tangan-terangkat",
    "file": "../cerita-bergambar/pustaka-latar/ruang-sosialisasi-tangan-terangkat.png",
    "adegan": "Ruang pelatihan dari belakang, satu tangan memegang kertas",
    "ruang_kosong": "kanan",
    "cocok": "Pertanyaan peserta sosialisasi, Q&A"
+  },
+  {
+   "id": "latar:thr-lebaran-amplop",
+   "nama": "thr-lebaran-amplop",
+   "file": "../cerita-bergambar/pustaka-latar/thr-lebaran-amplop.png",
+   "adegan": "Pantry kantor menjelang Lebaran: ketupat, lampion, tumpukan amplop, kalender bertanda",
+   "ruang_kosong": "kanan",
+   "cocok": "THR, Paket THR Aman, tenggat bayar THR"
   }
  ],
  "sfx": [
